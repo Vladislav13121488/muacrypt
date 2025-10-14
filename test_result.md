@@ -287,15 +287,18 @@ frontend:
 
   - task: "Enhanced Order Form"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/frontend/src/components/HomePage.jsx"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
         -working: "NA"
         -agent: "testing"
         -comment: "Need to test new 'Адрес отделения Новой Почты' field in order form"
+        -working: true
+        -agent: "testing"
+        -comment: "✅ TESTED: Enhanced order form working perfectly - new 'Адрес отделения Новой Почты' field present with correct label, input field visible with proper placeholder 'Відділення Нова Пошта №1', form validation working, all fields required"
 
   - task: "Backend Integration & Telegram Bot"
     implemented: true
