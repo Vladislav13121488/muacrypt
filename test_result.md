@@ -225,6 +225,78 @@ frontend:
         -agent: "testing"
         -comment: "✅ TESTED: Navigation scrolling works flawlessly - CTA buttons smoothly scroll to #products section, scroll behavior is smooth, products section becomes visible after navigation"
 
+  - task: "Updated Header Layout"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/components/HomePage.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        -working: "NA"
+        -agent: "testing"
+        -comment: "Need to verify slogan positioning and phone number display next to cart in header"
+
+  - task: "Extended Reviews Display"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/components/HomePage.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        -working: "NA"
+        -agent: "testing"
+        -comment: "Need to check that all 25+ testimonials are displayed without $ symbols"
+
+  - task: "Section Order - Final CTA before Contact"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/components/HomePage.jsx"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: true
+    status_history:
+        -working: "NA"
+        -agent: "testing"
+        -comment: "Need to confirm Final CTA section appears before Contact section"
+
+  - task: "Updated Contact Section"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/components/HomePage.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        -working: "NA"
+        -agent: "testing"
+        -comment: "Need to verify working hours display and clickable social media icons (Telegram, Viber, WhatsApp)"
+
+  - task: "Enhanced Order Form"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/components/HomePage.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        -working: "NA"
+        -agent: "testing"
+        -comment: "Need to test new 'Адрес отделения Новой Почты' field in order form"
+
+  - task: "Backend Integration & Telegram Bot"
+    implemented: true
+    working: "NA"
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        -working: "NA"
+        -agent: "testing"
+        -comment: "Need to test actual order submission to backend API and verify Telegram bot integration works"
+
 metadata:
   created_by: "testing_agent"
   version: "1.0"
