@@ -16,7 +16,7 @@ const HomePage = () => {
     seconds: 0
   });
   const [isOrderModalOpen, setIsOrderModalOpen] = useState(false);
-  const [orderForm, setOrderForm] = useState({ name: '', phone: '' });
+  const [orderForm, setOrderForm] = useState({ name: '', phone: '', address: '' });
 
   // Timer countdown
   useEffect(() => {
