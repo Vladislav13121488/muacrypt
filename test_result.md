@@ -302,15 +302,18 @@ frontend:
 
   - task: "Backend Integration & Telegram Bot"
     implemented: true
-    working: "NA"
+    working: false
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
         -working: "NA"
         -agent: "testing"
         -comment: "Need to test actual order submission to backend API and verify Telegram bot integration works"
+        -working: false
+        -agent: "testing"
+        -comment: "⚠️ TESTED: Backend API integration working (POST /api/orders returns 200 OK, order saved to database), but Telegram bot integration failing with 401 Unauthorized error. Bot token appears incomplete: '7444616411:AAGAOTC' (missing characters). Order submission works but notifications not sent to Telegram."
 
 metadata:
   created_by: "testing_agent"
