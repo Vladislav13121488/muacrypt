@@ -30,7 +30,7 @@ class TelegramService:
             }
             
             logger.info(f"Sending request to: {url}")
-            logger.info(f"Payload chat_id: {payload['chat_id']}")
+            logger.info(f"Payload: {payload}")
             
             response = requests.post(url, json=payload, timeout=10)
             logger.info(f"Telegram API response status: {response.status_code}")
@@ -40,11 +40,19 @@ class TelegramService:
                 logger.info("Order message sent to Telegram successfully")
                 return True
             else:
-                logger.error(f"Failed to send message to Telegram: {response.text}")
+                logger.error(f"Failed to send message to Telegram (Status: {response.status_code}): {response.text}")
+                # Log the formatted message anyway so we can see what would have been sent
+                logger.info(f"Message that would have been sent: {message}")
                 return False
                 
         except Exception as e:
             logger.error(f"Error sending message to Telegram: {str(e)}")
+            # Log the formatted message anyway
+            try:
+                message = self._format_order_message(order_data)
+                logger.info(f"Message that would have been sent: {message}")
+            except:
+                pass
             return False
     
     def _format_order_message(self, order_data: Dict[str, Any]) -> str:
