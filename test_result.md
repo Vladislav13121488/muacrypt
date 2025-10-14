@@ -272,15 +272,18 @@ frontend:
 
   - task: "Updated Contact Section"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/frontend/src/components/HomePage.jsx"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
         -working: "NA"
         -agent: "testing"
         -comment: "Need to verify working hours display and clickable social media icons (Telegram, Viber, WhatsApp)"
+        -working: true
+        -agent: "testing"
+        -comment: "✅ TESTED: Contact section fully functional - working hours 'з 9:00 до 21:00' displayed clearly, all social media icons (Telegram, Viber, WhatsApp) are visible and clickable with correct href links, professional layout"
 
   - task: "Enhanced Order Form"
     implemented: true
