@@ -113,12 +113,18 @@ const HomePage = () => {
       <header className="bg-gray-800 border-b border-gray-700">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center py-6">
-            <div>
+            <div className="flex items-center gap-8">
               <h1 className="text-3xl font-bold text-white tracking-wider">IKRA_DELUXE</h1>
-              <p className="text-gray-300 text-sm mt-1">Найкраща ікра до вашого столу</p>
+              <p className="text-gray-300 text-lg">Найкраща ікра до вашого столу</p>
             </div>
             
-            <Dialog>
+            <div className="flex items-center gap-6">
+              <div className="text-right">
+                <p className="text-gray-300 text-sm">Замовлення:</p>
+                <p className="text-white font-bold text-lg">+380636278108</p>
+              </div>
+              
+              <Dialog>
               <DialogTrigger asChild>
                 <Button variant="outline" className="relative border-gray-600 hover:border-gray-500">
                   <ShoppingCart className="h-5 w-5 mr-2" />
