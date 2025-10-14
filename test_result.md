@@ -319,3 +319,5 @@ agent_communication:
     -message: "Starting comprehensive testing of Ukrainian caviar e-commerce website. Will test all core functionality including cart, timer, ordering, and UI components."
     -agent: "testing"
     -message: "TESTING COMPLETED SUCCESSFULLY ✅ All 8 core functionality areas tested and working perfectly: 1) Cart functionality (add/remove/update/totals), 2) Timer countdown (active 1+1=3 promo), 3) Product ordering (5 caviar types), 4) Bundle ordering (promotional packages), 5) Order form modal (validation/submission), 6) Responsive design (desktop/tablet/mobile), 7) CTA buttons (navigation), 8) Scrolling navigation. Ukrainian language confirmed throughout. Premium design professional. Minor: Console warnings about DialogContent descriptions (accessibility - non-critical). Website ready for customers."
+    -agent: "testing"
+    -message: "Starting testing of NEW FEATURES: Updated Header Layout, Extended Reviews (25+ testimonials), Section Order, Updated Contact Section with social media icons, Enhanced Order Form with Nova Poshta field, and Backend Integration with Telegram bot. Will test complete order flow from frontend to backend API."
