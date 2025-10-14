@@ -213,6 +213,7 @@ const HomePage = () => {
                 </div>
               </DialogContent>
             </Dialog>
+            </div>
           </div>
         </div>
       </header>
