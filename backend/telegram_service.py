@@ -10,12 +10,16 @@ class TelegramService:
         self.bot_token = "7444616411:AAGAOTC"
         self.chat_id = "6926211679"
         self.base_url = f"https://api.telegram.org/bot{self.bot_token}"
+        logger.info(f"Telegram service initialized with chat_id: {self.chat_id}")
     
     def send_order_message(self, order_data: Dict[str, Any]) -> bool:
         """Send order notification to Telegram"""
         try:
+            logger.info(f"Attempting to send order message to Telegram chat {self.chat_id}")
+            
             # Format order message
             message = self._format_order_message(order_data)
+            logger.info(f"Formatted message: {message[:100]}...")
             
             # Send message to Telegram
             url = f"{self.base_url}/sendMessage"
@@ -25,7 +29,12 @@ class TelegramService:
                 "parse_mode": "HTML"
             }
             
+            logger.info(f"Sending request to: {url}")
+            logger.info(f"Payload chat_id: {payload['chat_id']}")
+            
             response = requests.post(url, json=payload, timeout=10)
+            logger.info(f"Telegram API response status: {response.status_code}")
+            logger.info(f"Telegram API response: {response.text}")
             
             if response.status_code == 200:
                 logger.info("Order message sent to Telegram successfully")
