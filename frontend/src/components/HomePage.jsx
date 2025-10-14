@@ -88,26 +88,44 @@ const HomePage = () => {
     setIsOrderModalOpen(true);
   };
 
-  const submitOrder = () => {
+  const submitOrder = async () => {
     if (!orderForm.name || !orderForm.phone || !orderForm.address) {
       alert('Будь ласка, заповніть всі поля!');
       return;
     }
     
-    // Mock order submission - in real app would send to Telegram bot
-    const orderData = {
-      customer: orderForm,
-      items: cart,
-      total: getTotalPrice()
-    };
-    
-    console.log('Order submitted:', orderData);
-    alert('Замовлення відправлено! Ми зв\'яжемося з вами найближчим часом.');
-    
-    // Reset
-    setCart([]);
-    setOrderForm({ name: '', phone: '', address: '' });
-    setIsOrderModalOpen(false);
+    try {
+      const orderData = {
+        customer: {
+          name: orderForm.name,
+          phone: orderForm.phone,
+          address: orderForm.address
+        },
+        items: cart.map(item => ({
+          id: item.id,
+          name: item.name,
+          weight: item.weight,
+          newPrice: item.newPrice,
+          quantity: item.quantity
+        })),
+        total: getTotalPrice()
+      };
+      
+      const response = await axios.post(`${API}/orders`, orderData);
+      
+      if (response.status === 200) {
+        alert('Замовлення успішно відправлено! Ми зв\'яжемося з вами найближчим часом.');
+        
+        // Reset
+        setCart([]);
+        setOrderForm({ name: '', phone: '', address: '' });
+        setIsOrderModalOpen(false);
+      }
+      
+    } catch (error) {
+      console.error('Error submitting order:', error);
+      alert('Помилка при відправці замовлення. Спробуйте ще раз або зателефонуйте за номером +380636278108');
+    }
   };
 
   return (
