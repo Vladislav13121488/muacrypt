@@ -340,10 +340,9 @@ metadata:
 
 test_plan:
   current_focus: []
-  stuck_tasks: 
-    - "Backend Integration & Telegram Bot"
+  stuck_tasks: []
   test_all: false
-  test_priority: "completed_new_features"
+  test_priority: "order_flow_complete"
 
 agent_communication:
     -agent: "testing"
