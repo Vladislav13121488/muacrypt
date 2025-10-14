@@ -389,7 +389,7 @@ const HomePage = () => {
                       <Star key={i} className="h-4 w-4 text-yellow-400 fill-current" />
                     ))}
                   </div>
-                  <p className="text-gray-300 mb-4 italic">"${testimonial.text}"</p>
+                  <p className="text-gray-300 mb-4 italic">"{testimonial.text}"</p>
                   <p className="font-bold text-white">{testimonial.name}</p>
                 </CardContent>
               </Card>
