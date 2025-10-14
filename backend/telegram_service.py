@@ -1,0 +1,61 @@
+import requests
+import os
+from typing import Dict, Any
+import logging
+
+logger = logging.getLogger(__name__)
+
+class TelegramService:
+    def __init__(self):
+        self.bot_token = "7444616411:AAGAOTC"
+        self.chat_id = "6926211679"
+        self.base_url = f"https://api.telegram.org/bot{self.bot_token}"
+    
+    def send_order_message(self, order_data: Dict[str, Any]) -> bool:
+        """Send order notification to Telegram"""
+        try:
+            # Format order message
+            message = self._format_order_message(order_data)
+            
+            # Send message to Telegram
+            url = f"{self.base_url}/sendMessage"
+            payload = {
+                "chat_id": self.chat_id,
+                "text": message,
+                "parse_mode": "HTML"
+            }
+            
+            response = requests.post(url, json=payload, timeout=10)
+            
+            if response.status_code == 200:
+                logger.info("Order message sent to Telegram successfully")
+                return True
+            else:
+                logger.error(f"Failed to send message to Telegram: {response.text}")
+                return False
+                
+        except Exception as e:
+            logger.error(f"Error sending message to Telegram: {str(e)}")
+            return False
+    
+    def _format_order_message(self, order_data: Dict[str, Any]) -> str:
+        """Format order data for Telegram message"""
+        customer = order_data.get('customer', {})
+        items = order_data.get('items', [])
+        total = order_data.get('total', 0)
+        
+        message = "🛒 <b>НОВЕ ЗАМОВЛЕННЯ!</b>\n\n"
+        message += f"👤 <b>Клієнт:</b> {customer.get('name', 'N/A')}\n"
+        message += f"📱 <b>Телефон:</b> {customer.get('phone', 'N/A')}\n"
+        message += f"📦 <b>Адреса НП:</b> {customer.get('address', 'N/A')}\n\n"
+        
+        message += "🛍 <b>Товари:</b>\n"
+        for item in items:
+            message += f"• {item.get('name', 'N/A')} ({item.get('weight', 'N/A')}) x{item.get('quantity', 1)} = {item.get('newPrice', 0) * item.get('quantity', 1)} грн\n"
+        
+        message += f"\n💰 <b>Загальна сума:</b> {total} грн\n"
+        message += f"⏰ <b>Час замовлення:</b> {order_data.get('timestamp', 'N/A')}"
+        
+        return message
+
+telegram_service = TelegramService()
