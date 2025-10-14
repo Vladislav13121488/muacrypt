@@ -91,6 +91,39 @@ async def get_status_checks():
     
     return status_checks
 
+@api_router.post("/orders", response_model=Order)
+async def create_order(order_data: OrderCreate):
+    try:
+        # Create order object
+        order_dict = order_data.dict()
+        order_obj = Order(**order_dict)
+        
+        # Save to database
+        await db.orders.insert_one(order_obj.dict())
+        
+        # Send notification to Telegram
+        telegram_data = {
+            "customer": order_obj.customer.dict(),
+            "items": [item.dict() for item in order_obj.items],
+            "total": order_obj.total,
+            "timestamp": order_obj.timestamp.strftime("%Y-%m-%d %H:%M:%S")
+        }
+        
+        telegram_sent = telegram_service.send_order_message(telegram_data)
+        if not telegram_sent:
+            logger.warning("Failed to send order notification to Telegram")
+        
+        return order_obj
+        
+    except Exception as e:
+        logger.error(f"Error creating order: {str(e)}")
+        raise HTTPException(status_code=500, detail="Failed to create order")
+
+@api_router.get("/orders", response_model=List[Order])
+async def get_orders():
+    orders = await db.orders.find().to_list(1000)
+    return [Order(**order) for order in orders]
+
 # Include the router in the main app
 app.include_router(api_router)
 
