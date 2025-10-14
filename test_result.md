@@ -102,7 +102,7 @@
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
 
-user_problem_statement: "Test the Ukrainian caviar e-commerce website functionality including cart, timer, product ordering, bundle ordering, order form, responsive layout, CTA buttons, and navigation"
+user_problem_statement: "Test the complete Ukrainian caviar e-commerce website functionality including the new features: Updated Header (slogan positioning and phone number display next to cart), Extended Reviews (25+ testimonials without $ symbols), Reordered Sections (Final CTA before Contact section), Updated Contact Section (working hours, clickable social media icons), Enhanced Order Form (new Адрес отделения Новой Почты field), Backend Integration (actual order submission to backend API and Telegram bot integration)"
 
 frontend:
   - task: "Cart functionality"
