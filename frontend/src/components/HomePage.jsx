@@ -551,6 +551,17 @@ const HomePage = () => {
               />
             </div>
             
+            <div>
+              <Label htmlFor="address" className="text-gray-300">Адрес отделения Новой Почты *</Label>
+              <Input 
+                id="address"
+                value={orderForm.address}
+                onChange={(e) => setOrderForm(prev => ({ ...prev, address: e.target.value }))}
+                className="bg-gray-700 border-gray-600 text-white"
+                placeholder="Відділення Нова Пошта №1"
+              />
+            </div>
+            
             <div className="bg-gray-700 p-4 rounded">
               <h4 className="font-bold text-white mb-2">Ваше замовлення:</h4>
               {cart.map(item => (
