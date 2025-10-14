@@ -38,6 +38,30 @@ class StatusCheck(BaseModel):
 class StatusCheckCreate(BaseModel):
     client_name: str
 
+class Customer(BaseModel):
+    name: str
+    phone: str  
+    address: str
+
+class OrderItem(BaseModel):
+    id: int
+    name: str
+    weight: str
+    newPrice: float
+    quantity: int
+
+class Order(BaseModel):
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    customer: Customer
+    items: List[OrderItem]
+    total: float
+    timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
+class OrderCreate(BaseModel):
+    customer: Customer
+    items: List[OrderItem]
+    total: float
+
 # Add your routes to the router instead of directly to app
 @api_router.get("/")
 async def root():
