@@ -321,16 +321,11 @@ metadata:
   test_sequence: 1
 
 test_plan:
-  current_focus: 
-    - "Updated Header Layout"
-    - "Extended Reviews Display"
-    - "Section Order - Final CTA before Contact"
-    - "Updated Contact Section"
-    - "Enhanced Order Form"
+  current_focus: []
+  stuck_tasks: 
     - "Backend Integration & Telegram Bot"
-  stuck_tasks: []
   test_all: false
-  test_priority: "high_first"
+  test_priority: "completed_new_features"
 
 agent_communication:
     -agent: "testing"
