@@ -86,7 +86,7 @@ const HomePage = () => {
   };
 
   const submitOrder = () => {
-    if (!orderForm.name || !orderForm.phone) {
+    if (!orderForm.name || !orderForm.phone || !orderForm.address) {
       alert('Будь ласка, заповніть всі поля!');
       return;
     }
@@ -103,7 +103,7 @@ const HomePage = () => {
     
     // Reset
     setCart([]);
-    setOrderForm({ name: '', phone: '' });
+    setOrderForm({ name: '', phone: '', address: '' });
     setIsOrderModalOpen(false);
   };
 
