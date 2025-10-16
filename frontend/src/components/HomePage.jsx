@@ -131,12 +131,16 @@ const HomePage = () => {
   return (
     <div className="min-h-screen bg-gray-900 text-white">
       {/* Header */}
-      <header className="bg-gray-800 border-b border-gray-700">
+      <header className="bg-gray-800/95 backdrop-blur-md border-b border-gray-700 sticky top-0 z-50 transition-all duration-300">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center py-6">
-            <div className="flex items-center gap-8">
-              <h1 className="text-3xl font-bold text-white tracking-wider">IKRA_DELUXE</h1>
-              <p className="text-gray-300 text-lg">Найкраща ікра до вашого столу</p>
+            <div className="flex items-center gap-12">
+              <h1 className="text-3xl font-bold tracking-wider bg-gradient-to-r from-yellow-400 via-amber-500 to-yellow-600 bg-clip-text text-transparent">
+                IKRA_DELUXE
+              </h1>
+              <p className="text-gray-300 text-lg animate-pulse">
+                Найкраща ікра до вашого столу
+              </p>
             </div>
             
             <div className="flex items-center gap-6">
