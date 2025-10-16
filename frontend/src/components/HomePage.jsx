@@ -223,16 +223,28 @@ const HomePage = () => {
       </header>
 
       {/* Hero Section */}
-      <section className="relative py-20 bg-gradient-to-b from-gray-900 to-gray-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <section className="relative py-20 bg-gradient-to-b from-gray-900 to-gray-800 overflow-hidden">
+        {/* Background Image */}
+        <div 
+          className="absolute inset-0 opacity-20"
+          style={{
+            backgroundImage: "url('https://images.unsplash.com/photo-1677758779328-470e2dcfaa00?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzZ8MHwxfHNlYXJjaHwxfHxwcmVtaXVtJTIwY2F2aWFyfGVufDB8fHx8MTc2MDM1MjE5MXww&ixlib=rb-4.1.0&q=85')",
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+            filter: 'blur(8px) brightness(0.7)'
+          }}
+        />
+        
+        {/* Content */}
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-5xl md:text-6xl font-bold mb-6 text-white">
             Справжня ікра преміум якості
           </h2>
           
           {/* Promo Timer */}
-          <div className="bg-red-900/20 border border-red-500/30 rounded-lg p-6 mb-8 max-w-2xl mx-auto">
+          <div className="bg-red-900/30 backdrop-blur-sm border border-red-500/40 rounded-lg p-6 mb-8 max-w-2xl mx-auto animate-bounce-slow">
             <div className="flex items-center justify-center gap-2 mb-4">
-              <Clock className="h-6 w-6 text-red-400" />
+              <Clock className="h-6 w-6 text-red-400 animate-pulse" />
               <span className="text-2xl font-bold text-red-400">Акція 1+1=3 лише цього тижня!</span>
             </div>
             
