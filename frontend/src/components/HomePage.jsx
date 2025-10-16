@@ -434,25 +434,6 @@ const HomePage = () => {
         </div>
       </section>
 
-      {/* Certificates Section */}
-      <section className="py-16 bg-gray-900">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-4xl font-bold text-center mb-12 text-white">Сертифікати якості</h2>
-          
-          <div className="grid md:grid-cols-3 gap-8">
-            {certificates.map((cert, index) => (
-              <div key={index} className="bg-gray-800 rounded-lg p-4 hover:shadow-xl transition-shadow">
-                <img 
-                  src={cert} 
-                  alt={`Сертифікат ${index + 1}`}
-                  className="w-full h-64 object-cover rounded-lg"
-                />
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Final CTA */}
       <section className="py-20 bg-gradient-to-t from-gray-900 to-gray-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
