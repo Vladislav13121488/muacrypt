@@ -628,6 +628,60 @@ const HomePage = () => {
           </div>
         </DialogContent>
       </Dialog>
+
+      {/* Image Modal */}
+      <Dialog open={isImageModalOpen} onOpenChange={setIsImageModalOpen}>
+        <DialogContent className="max-w-4xl bg-gray-900 border-gray-700 p-0">
+          <DialogHeader className="p-6">
+            <DialogTitle className="text-white text-2xl">
+              {selectedImage?.name} (500г)
+            </DialogTitle>
+          </DialogHeader>
+          
+          {selectedImage && (
+            <div className="relative">
+              <img 
+                src={selectedImage.src} 
+                alt={selectedImage.name}
+                className="w-full h-auto max-h-[70vh] object-contain rounded-b-lg"
+              />
+              <button
+                onClick={closeImageModal}
+                className="absolute top-4 right-4 bg-black bg-opacity-50 hover:bg-opacity-70 rounded-full p-2 transition-all"
+              >
+                <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
+          )}
+          
+          <div className="p-6 bg-gray-800">
+            <div className="flex items-center justify-between">
+              <div className="text-gray-300">
+                <p className="text-sm">Натисніть на зображення, щоб розглянути детально</p>
+              </div>
+              <div className="flex items-center gap-3">
+                <span className="text-2xl font-bold text-white">
+                  {products.find(p => p.name === selectedImage?.name)?.newPrice} грн
+                </span>
+                <Button 
+                  className="bg-red-700 hover:bg-red-800"
+                  onClick={() => {
+                    const product = products.find(p => p.name === selectedImage?.name);
+                    if (product) {
+                      addToCart(product);
+                      closeImageModal();
+                    }
+                  }}
+                >
+                  Замовити
+                </Button>
+              </div>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 };
