@@ -20,6 +20,8 @@ const HomePage = () => {
   });
   const [isOrderModalOpen, setIsOrderModalOpen] = useState(false);
   const [orderForm, setOrderForm] = useState({ name: '', phone: '', address: '' });
+  const [selectedImage, setSelectedImage] = useState(null);
+  const [isImageModalOpen, setIsImageModalOpen] = useState(false);
 
   // Timer countdown
   useEffect(() => {
