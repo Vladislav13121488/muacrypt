@@ -6,7 +6,7 @@ export const products = [
     weight: "500г",
     oldPrice: 1000,
     newPrice: 599,
-    image: "https://images.unsplash.com/photo-1677758779328-470e2dcfaa00?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzZ8MHwxfHNlYXJjaHwxfHxwcmVtaXVtJTIwY2F2aWFyfGVufDB8fHx8MTc2MDM1MjE5MXww&ixlib=rb-4.1.0&q=85",
+    image: "https://customer-assets.emergentagent.com/job_premium-caviar/artifacts/1wo5beon_%D0%BB%D0%BE%D0%BB%D0%BE%D1%81%D1%8C%201.jpg",
     specs: {
       consistency: "Суха, не більше 6% рідини",
       size: "5-7 мм в діаметрі",
@@ -22,7 +22,7 @@ export const products = [
     weight: "500г",
     oldPrice: 900,
     newPrice: 549,
-    image: "https://images.unsplash.com/photo-1677758779350-44adc2118bc1?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzZ8MHwxfHNlYXJjaHwyfHxwcmVtaXVtJTIwY2F2aWFyfGVufDB8fHx8MTc2MDM1MjE5MXww&ixlib=rb-4.1.0&q=85",
+    image: "https://customer-assets.emergentagent.com/job_premium-caviar/artifacts/l7r4wfts_%D0%B3%D0%BE%D1%80%D0%B1%D1%83%D1%88%D0%B0%201.jpg",
     specs: {
       consistency: "Суха, не більше 6% рідини",
       size: "3-5 мм в діаметрі",
@@ -38,7 +38,7 @@ export const products = [
     weight: "500г",
     oldPrice: 900,
     newPrice: 549,
-    image: "https://images.unsplash.com/photo-1677758779483-aba6b34e5dfd?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzZ8MHwxfHNlYXJjaHwzfHxwcmVtaXVtJTIwY2F2aWFyfGVufDB8fHx8MTc2MDM1MjE5MXww&ixlib=rb-4.1.0&q=85",
+    image: "https://customer-assets.emergentagent.com/job_premium-caviar/artifacts/udshs4m5_%D1%89%D1%83%D0%BA%D0%B0%201.jpg",
     specs: {
       consistency: "Суха, не більше 6% рідини",
       size: "2-3 мм в діаметрі",
@@ -54,7 +54,7 @@ export const products = [
     weight: "500г",
     oldPrice: 1200,
     newPrice: 699,
-    image: "https://images.pexels.com/photos/8112427/pexels-photo-8112427.jpeg",
+    image: "https://customer-assets.emergentagent.com/job_premium-caviar/artifacts/vq209w45_%D0%B2%D0%B5%D1%81%D0%BB%D0%BE%D0%BD%D0%BE%D1%81.jpg",
     specs: {
       consistency: "Суха, не більше 6% рідини",
       size: "2.2 мм в діаметрі",
@@ -70,7 +70,7 @@ export const products = [
     weight: "500г",
     oldPrice: 1200,
     newPrice: 699,
-    image: "https://images.pexels.com/photos/6466303/pexels-photo-6466303.jpeg",
+    image: "https://customer-assets.emergentagent.com/job_premium-caviar/artifacts/icdmjnrp_%D0%BA%D0%B5%D1%82%D0%B0%201.jpg",
     specs: {
       consistency: "Суха, не більше 6% рідини",
       size: "5-7 мм в діаметрі",
