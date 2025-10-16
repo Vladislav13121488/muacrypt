@@ -435,22 +435,29 @@ const HomePage = () => {
       </section>
 
       {/* Final CTA */}
-      <section className="py-20 bg-gradient-to-t from-gray-900 to-gray-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-4xl font-bold mb-6 text-white">Не втрачайте можливість!</h2>
+      <section className="py-20 bg-gradient-to-t from-gray-900 to-gray-800 relative overflow-hidden">
+        {/* Animated background elements */}
+        <div className="absolute inset-0 opacity-10">
+          <div className="absolute top-10 left-10 w-20 h-20 bg-yellow-400 rounded-full animate-pulse"></div>
+          <div className="absolute bottom-10 right-10 w-16 h-16 bg-red-500 rounded-full animate-bounce"></div>
+          <div className="absolute top-1/2 left-1/4 w-12 h-12 bg-orange-500 rounded-full animate-ping"></div>
+        </div>
+        
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="text-4xl font-bold mb-6 text-white animate-pulse">Не втрачайте можливість!</h2>
           <p className="text-xl text-gray-300 mb-8">Акція "1+1=3" діє лише цього тижня</p>
           
-          <div className="bg-red-900/20 border border-red-500/30 rounded-lg p-6 mb-8 max-w-md mx-auto">
+          <div className="bg-red-900/30 border border-red-500/40 rounded-lg p-6 mb-8 max-w-md mx-auto animate-bounce-slow backdrop-blur-sm">
             <div className="flex justify-center gap-2 text-2xl font-mono font-bold text-white">
-              <div className="bg-red-600 px-3 py-2 rounded">
+              <div className="bg-red-600 px-3 py-2 rounded animate-pulse">
                 {timeLeft.hours.toString().padStart(2, '0')}
               </div>
               <div className="self-center text-red-400">:</div>
-              <div className="bg-red-600 px-3 py-2 rounded">
+              <div className="bg-red-600 px-3 py-2 rounded animate-pulse">
                 {timeLeft.minutes.toString().padStart(2, '0')}
               </div>
               <div className="self-center text-red-400">:</div>
-              <div className="bg-red-600 px-3 py-2 rounded">
+              <div className="bg-red-600 px-3 py-2 rounded animate-pulse">
                 {timeLeft.seconds.toString().padStart(2, '0')}
               </div>
             </div>
@@ -458,7 +465,7 @@ const HomePage = () => {
           
           <Button 
             size="lg" 
-            className="bg-green-700 hover:bg-green-800 text-white px-12 py-6 text-2xl animate-pulse"
+            className="bg-gradient-to-r from-green-600 to-green-800 hover:from-green-700 hover:to-green-900 text-white px-12 py-6 text-2xl animate-bounce-slow transition-all duration-300 transform hover:scale-105"
             onClick={() => document.getElementById('products').scrollIntoView({ behavior: 'smooth' })}
           >
             Встигнути замовити
