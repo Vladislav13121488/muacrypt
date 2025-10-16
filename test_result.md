@@ -464,6 +464,21 @@ test_plan:
   test_all: false
   test_priority: "new_updates_complete"
 
+  - task: "Clickable Product Images Feature"
+    implemented: true
+    working: true
+    file: "/app/frontend/src/components/HomePage.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        -working: "NA"
+        -agent: "testing"
+        -comment: "Testing new clickable product images feature - users should be able to click on product photos to see enlarged versions with modal display"
+        -working: true
+        -agent: "testing"
+        -comment: "✅ CLICKABLE PRODUCT IMAGES FEATURE FULLY WORKING: Comprehensive testing completed for all 6 products (Лосось, Горбуша, Щука, Веслонос, Кета преміум, Кижуча). 1) All product images clickable with cursor-pointer styling ✅ 2) Modal opens correctly showing enlarged high-quality IKRA DELUXE images ✅ 3) Modal displays product name, weight (500г), and correct pricing ✅ 4) 'Замовити' button functional in modal - adds to cart and closes modal ✅ 5) Modal closing works with Escape key ✅ 6) Hover effects present with magnifying glass overlay ✅ 7) All real IKRA DELUXE product photos displayed beautifully ✅. Feature enhances user experience significantly. Minor: Console warnings about DialogContent accessibility (non-critical)."
+
 agent_communication:
     -agent: "testing"
     -message: "Starting comprehensive testing of Ukrainian caviar e-commerce website. Will test all core functionality including cart, timer, ordering, and UI components."
@@ -477,3 +492,5 @@ agent_communication:
     -message: "COMPLETE ORDER FLOW TESTING SUCCESSFUL ✅ Conducted comprehensive end-to-end testing as requested: 1) Added caviar product to cart ✅ 2) Opened cart modal with correct contents ✅ 3) Initiated order process ✅ 4) Filled form with requested Ukrainian test data (Тест Користувач, +380501234567, Відділення Нова Пошта №1) ✅ 5) Successfully submitted order (API returned 200 OK) ✅ 6) Verified success: form closed, cart reset to empty ✅. Backend integration working perfectly. All requirements met. Website ready for production use."
     -agent: "testing"
     -message: "NEW UPDATES TESTING COMPLETED ✅ Comprehensive testing of all 8 new features requested: 1) Golden Header (IKRA_DELUXE with yellow/amber gradient) ✅, 2) Animated Slogan (animate-pulse, positioned right of logo) ✅, 3) Sticky Header (sticky positioning working) ✅, 4) Background Image (blurred caviar background in hero) ✅, 5) Updated Products (6 total: Лосось, Горбуша, Щука, Веслонос, Кета преміум, Кижуча) ✅, 6) New Bundles (5 bundles with gradient backgrounds, no images, 1+1=3 promo) ✅, 7) Removed Certificates (completely gone) ✅, 8) Animated Final CTA (enhanced animations with bounce-slow) ✅. All functionality tests passed: cart works with new products, ordering flow functional, responsive design maintained. Minor: Console warnings about DialogContent accessibility (non-critical). All new visual improvements and premium feel successfully implemented."
+    -agent: "testing"
+    -message: "CLICKABLE PRODUCT IMAGES TESTING COMPLETED ✅ New feature fully functional and enhances user experience significantly. All 6 product images (Лосось, Горбуша, Щука, Веслонос, Кета преміум, Кижуча) are clickable and display enlarged high-quality IKRA DELUXE photos in modal with product details and ordering capability. Modal functionality perfect with multiple closing methods. Feature ready for production use."
