@@ -342,15 +342,13 @@ const HomePage = () => {
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {bundles.map(bundle => (
               <Card key={bundle.id} className="bg-gradient-to-br from-yellow-900/20 to-red-900/20 border-yellow-500/30 hover:shadow-2xl transition-all duration-300 hover:scale-105">
-                <div className="aspect-w-16 aspect-h-12">
-                  <img 
-                    src={bundle.image} 
-                    alt={bundle.name}
-                    className="w-full h-48 object-cover rounded-t-lg"
-                  />
-                </div>
                 <CardContent className="p-6">
-                  <Badge className="mb-2 bg-yellow-600 text-black font-bold">1+1=3</Badge>
+                  <div className="mb-4 bg-gradient-to-r from-yellow-400 to-red-500 h-32 rounded-lg flex items-center justify-center">
+                    <div className="text-center">
+                      <Badge className="mb-2 bg-yellow-600 text-black font-bold text-lg px-4 py-2">1+1=3</Badge>
+                      <div className="text-white font-bold text-sm">АКЦІЙНИЙ НАБІР</div>
+                    </div>
+                  </div>
                   <h3 className="text-lg font-bold mb-2 text-white">{bundle.name}</h3>
                   <p className="text-yellow-400 text-sm mb-3">{bundle.weight}</p>
                   
