@@ -100,28 +100,44 @@ export const products = [
 
 export const bundles = [
   {
-    id: 6,
-    name: "Ікра Кети, Веслоноса та Горбуші - 1+1=3",
-    weight: "1,5 кг",
-    oldPrice: 2200,
-    newPrice: 1295,
-    image: "https://images.unsplash.com/photo-1600663791817-d74f5196ba29?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzF8MHwxfHNlYXJjaHwxfHxsdXh1cnklMjBmb29kfGVufDB8fHx8MTc2MDM1MjE5N3ww&ixlib=rb-4.1.0&q=85"
-  },
-  {
     id: 7,
-    name: "Ікра Щуки, Кети та Веслоноса - 1+1=3",
+    name: "Форель • Горбуша • Кета преміум - 1+1=3",
     weight: "1,5 кг",
-    oldPrice: 2200,
-    newPrice: 1295,
-    image: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzF8MHwxfHNlYXJjaHwzfHxsdXh1cnklMjBmb29kfGVufDB8fHx8MTc2MDM1MjE5N3ww&ixlib=rb-4.1.0&q=85"
+    oldPrice: 2100,
+    newPrice: 1250,
+    image: null
   },
   {
     id: 8,
-    name: "Ікра Горбуші, Кети та Щуки - 1+1=3",
+    name: "Кета преміум • Веслонос • Горбуша - 1+1=3",
     weight: "1,5 кг",
-    oldPrice: 1800,
-    newPrice: 1095,
-    image: "https://images.unsplash.com/photo-1661954864180-e61dea14208a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzF8MHwxfHNlYXJjaHw0fHxsdXh1cnklMjBmb29kfGVufDB8fHx8MTc2MDM1MjE5N3ww&ixlib=rb-4.1.0&q=85"
+    oldPrice: 2200,
+    newPrice: 1295,
+    image: null
+  },
+  {
+    id: 9,
+    name: "Кижуч • Щука • Веслонос - 1+1=3",
+    weight: "1,5 кг",
+    oldPrice: 2100,
+    newPrice: 1250,
+    image: null
+  },
+  {
+    id: 10,
+    name: "Кета преміум • Щука • Веслонос - 1+1=3",
+    weight: "1,5 кг",
+    oldPrice: 2200,
+    newPrice: 1295,
+    image: null
+  },
+  {
+    id: 11,
+    name: "Кета преміум • Кижуч • Горбуша - 1+1=3",
+    weight: "1,5 кг",
+    oldPrice: 2100,
+    newPrice: 1250,
+    image: null
   }
 ];
 
