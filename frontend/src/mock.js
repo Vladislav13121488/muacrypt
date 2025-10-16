@@ -2,7 +2,7 @@
 export const products = [
   {
     id: 1,
-    name: "Кета",
+    name: "Лосось",
     weight: "500г",
     oldPrice: 1000,
     newPrice: 599,
@@ -75,6 +75,22 @@ export const products = [
       consistency: "Суха, не більше 6% рідини",
       size: "5-7 мм в діаметрі",
       color: "Яскраво-оранжевий",
+      packaging: "Скляна банка",
+      temperature: "до +5",
+      shelf: "4 місяці у закритому вигляді, 2 тижні у відкритому"
+    }
+  },
+  {
+    id: 6,
+    name: "Кижуча",
+    weight: "500г",
+    oldPrice: 900,
+    newPrice: 549,
+    image: "https://images.unsplash.com/photo-1677758779328-470e2dcfaa00?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzZ8MHwxfHNlYXJjaHwxfHxwcmVtaXVtJTIwY2F2aWFyfGVufDB8fHx8MTc2MDM1MjE5MXww&ixlib=rb-4.1.0&q=85",
+    specs: {
+      consistency: "Суха, не більше 6% рідини",
+      size: "4-6 мм в діаметрі",
+      color: "Червоний",
       packaging: "Скляна банка",
       temperature: "до +5",
       shelf: "4 місяці у закритому вигляді, 2 тижні у відкритому"
