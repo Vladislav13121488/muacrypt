@@ -86,7 +86,7 @@ export const products = [
     weight: "500г",
     oldPrice: 900,
     newPrice: 549,
-    image: "https://images.unsplash.com/photo-1677758779328-470e2dcfaa00?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzZ8MHwxfHNlYXJjaHwxfHxwcmVtaXVtJTIwY2F2aWFyfGVufDB8fHx8MTc2MDM1MjE5MXww&ixlib=rb-4.1.0&q=85",
+    image: "https://customer-assets.emergentagent.com/job_premium-caviar/artifacts/j4swl5lo_%D0%BA%D0%B8%D0%B6%D1%83%D1%87%201.jpg",
     specs: {
       consistency: "Суха, не більше 6% рідини",
       size: "4-6 мм в діаметрі",
