@@ -462,7 +462,7 @@ test_plan:
   current_focus: []
   stuck_tasks: []
   test_all: false
-  test_priority: "order_flow_complete"
+  test_priority: "new_updates_complete"
 
 agent_communication:
     -agent: "testing"
