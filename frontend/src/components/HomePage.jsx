@@ -90,6 +90,16 @@ const HomePage = () => {
     setIsOrderModalOpen(true);
   };
 
+  const openImageModal = (imageSrc, productName) => {
+    setSelectedImage({ src: imageSrc, name: productName });
+    setIsImageModalOpen(true);
+  };
+
+  const closeImageModal = () => {
+    setSelectedImage(null);
+    setIsImageModalOpen(false);
+  };
+
   const submitOrder = async () => {
     if (!orderForm.name || !orderForm.phone || !orderForm.address) {
       alert('Будь ласка, заповніть всі поля!');
