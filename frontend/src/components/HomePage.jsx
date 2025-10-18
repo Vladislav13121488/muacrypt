@@ -618,6 +618,59 @@ const HomePage = () => {
         </div>
       </section>
 
+      {/* Delivery and Payment Section */}
+      <section id="delivery" className="py-16 bg-gray-800">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-4xl font-bold text-center mb-12 text-white">Доставка та оплата</h2>
+          
+          <div className="grid md:grid-cols-3 gap-8">
+            {/* Order Step */}
+            <div className="text-center">
+              <div className="bg-gray-700 rounded-lg p-8 border border-gray-600 hover:shadow-xl transition-shadow">
+                <img 
+                  src="https://images.unsplash.com/photo-1557821552-17105176677c?w=200&h=200&fit=crop"
+                  alt="Корзинка"
+                  className="w-24 h-24 mx-auto mb-6 object-cover rounded-lg"
+                />
+                <p className="text-gray-300 leading-relaxed">
+                  Виберіть необхідний товар та оформіть заявку на сайті. 
+                  Після чого, з вами зв'яжеться менеджер для підтвердження замовлення
+                </p>
+              </div>
+            </div>
+
+            {/* Delivery Step */}
+            <div className="text-center">
+              <div className="bg-gray-700 rounded-lg p-8 border border-gray-600 hover:shadow-xl transition-shadow">
+                <img 
+                  src="https://images.unsplash.com/photo-1566576721346-d4a3b4eaeb55?w=200&h=200&fit=crop"
+                  alt="Коробка"
+                  className="w-24 h-24 mx-auto mb-6 object-cover rounded-lg"
+                />
+                <p className="text-gray-300 leading-relaxed">
+                  Ми надсилаємо посилки по всій Україні. 
+                  Доставка здійснюється Новою Поштою протягом 1-2 дні, на зручне для вас відділення
+                </p>
+              </div>
+            </div>
+
+            {/* Payment Step */}
+            <div className="text-center">
+              <div className="bg-gray-700 rounded-lg p-8 border border-gray-600 hover:shadow-xl transition-shadow">
+                <img 
+                  src="https://images.unsplash.com/photo-1556742031-c6961e8560b0?w=200&h=200&fit=crop"
+                  alt="Оплата"
+                  className="w-24 h-24 mx-auto mb-6 object-cover rounded-lg"
+                />
+                <p className="text-gray-300 leading-relaxed">
+                  Замовлення ви оплачуєте лише після отримання, передоплату ми не беремо.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Final CTA */}
       <section className="py-20 bg-gradient-to-t from-gray-900 to-gray-800 relative overflow-hidden">
         {/* Animated background elements */}
