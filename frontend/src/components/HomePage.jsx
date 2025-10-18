@@ -530,6 +530,71 @@ const HomePage = () => {
         </div>
       </section>
 
+      {/* How to Order Section */}
+      <section id="how-to-order" className="py-16 bg-gray-900">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-4xl font-bold text-center mb-12 text-white">Як замовити!</h2>
+          
+          <div className="grid md:grid-cols-3 gap-8">
+            {/* Step 1 */}
+            <div className="text-center">
+              <div className="bg-gray-800 rounded-lg p-8 border border-gray-700 hover:shadow-xl transition-shadow">
+                <div className="w-24 h-24 mx-auto mb-6 rounded-full bg-red-600 flex items-center justify-center">
+                  <span className="text-3xl font-bold text-white">1</span>
+                </div>
+                <img 
+                  src="https://images.unsplash.com/photo-1664455340023-214c33a9d0bd?w=200&h=200&fit=crop"
+                  alt="Залишити заявку"
+                  className="w-20 h-20 mx-auto mb-4 object-cover rounded-lg"
+                />
+                <h3 className="text-xl font-bold mb-4 text-white">ЗАЛИШТЕ ЗАЯВКУ</h3>
+                <p className="text-gray-300 leading-relaxed">
+                  Виберіть товар та оформіть заявку, ми зв'яжемося з вами найближчим часом, 
+                  або передзвоніть за контактними номерами на сайті
+                </p>
+              </div>
+            </div>
+
+            {/* Step 2 */}
+            <div className="text-center">
+              <div className="bg-gray-800 rounded-lg p-8 border border-gray-700 hover:shadow-xl transition-shadow">
+                <div className="w-24 h-24 mx-auto mb-6 rounded-full bg-red-600 flex items-center justify-center">
+                  <span className="text-3xl font-bold text-white">2</span>
+                </div>
+                <img 
+                  src="https://images.unsplash.com/photo-1663124178667-28b3776d7c15?w=200&h=200&fit=crop"
+                  alt="Консультація"
+                  className="w-20 h-20 mx-auto mb-4 object-cover rounded-lg"
+                />
+                <h3 className="text-xl font-bold mb-4 text-white">КОНСУЛЬТАЦІЯ</h3>
+                <p className="text-gray-300 leading-relaxed">
+                  Наш спеціаліст проконсультує вас по товару, розповість про акції та знижки, 
+                  відповість на всі питання, які вас цікавлять
+                </p>
+              </div>
+            </div>
+
+            {/* Step 3 */}
+            <div className="text-center">
+              <div className="bg-gray-800 rounded-lg p-8 border border-gray-700 hover:shadow-xl transition-shadow">
+                <div className="w-24 h-24 mx-auto mb-6 rounded-full bg-red-600 flex items-center justify-center">
+                  <span className="text-3xl font-bold text-white">3</span>
+                </div>
+                <img 
+                  src="https://images.unsplash.com/photo-1557821552-17105176677c?w=200&h=200&fit=crop"
+                  alt="Підтвердження"
+                  className="w-20 h-20 mx-auto mb-4 object-cover rounded-lg"
+                />
+                <h3 className="text-xl font-bold mb-4 text-white">ПІДТВЕРДЖЕННЯ</h3>
+                <p className="text-gray-300 leading-relaxed">
+                  Менеджер уточнить ваші дані та підтвердить замовлення
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Testimonials */}
       <section id="reviews" className="py-16 bg-gray-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
