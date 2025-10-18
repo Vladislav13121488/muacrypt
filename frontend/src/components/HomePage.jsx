@@ -24,6 +24,7 @@ const HomePage = () => {
   const [isImageModalOpen, setIsImageModalOpen] = useState(false);
   const [consultationForm, setConsultationForm] = useState({ name: '', phone: '' });
   const [isConsultationModalOpen, setIsConsultationModalOpen] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   // Timer countdown
   useEffect(() => {
