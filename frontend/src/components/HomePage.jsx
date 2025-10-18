@@ -150,11 +150,45 @@ const HomePage = () => {
               <h1 className="text-3xl font-bold tracking-wider bg-gradient-to-r from-yellow-400 via-amber-500 to-yellow-600 bg-clip-text text-transparent">
                 IKRA_DELUXE
               </h1>
-              <p className="text-gray-300 text-lg animate-pulse">
+              <p className="text-gray-300 text-lg animate-pulse hidden lg:block">
                 Найкраща ікра до вашого столу
               </p>
             </div>
             
+            {/* Navigation Menu */}
+            <nav className="hidden md:flex items-center space-x-8">
+              <button 
+                onClick={() => document.getElementById('promo').scrollIntoView({ behavior: 'smooth' })}
+                className="text-gray-300 hover:text-white transition-colors"
+              >
+                Акції
+              </button>
+              <button 
+                onClick={() => document.getElementById('bundles').scrollIntoView({ behavior: 'smooth' })}
+                className="text-gray-300 hover:text-white transition-colors"
+              >
+                Набори
+              </button>
+              <button 
+                onClick={() => document.getElementById('how-to-order').scrollIntoView({ behavior: 'smooth' })}
+                className="text-gray-300 hover:text-white transition-colors"
+              >
+                Як замовити
+              </button>
+              <button 
+                onClick={() => document.getElementById('reviews').scrollIntoView({ behavior: 'smooth' })}
+                className="text-gray-300 hover:text-white transition-colors"
+              >
+                Відгуки
+              </button>
+              <button 
+                onClick={() => document.getElementById('delivery').scrollIntoView({ behavior: 'smooth' })}
+                className="text-gray-300 hover:text-white transition-colors"
+              >
+                Доставка
+              </button>
+            </nav>
+
             <div className="flex items-center gap-6">
               <div className="text-right">
                 <p className="text-gray-300 text-sm">Замовлення:</p>
