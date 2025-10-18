@@ -459,10 +459,12 @@ metadata:
   test_sequence: 1
 
 test_plan:
-  current_focus: []
-  stuck_tasks: []
+  current_focus: 
+    - "Clickable Product Images Feature"
+  stuck_tasks: 
+    - "Clickable Product Images Feature"
   test_all: false
-  test_priority: "new_updates_complete"
+  test_priority: "critical_overlay_issue"
 
   - task: "Clickable Product Images Feature"
     implemented: true
