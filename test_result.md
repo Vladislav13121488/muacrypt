@@ -453,6 +453,21 @@ frontend:
         -agent: "testing"
         -comment: "✅ TESTED: Enhanced final CTA animations working perfectly - found 9 animated elements in CTA section. 'Встигнути замовити' button has comprehensive animation classes including 'animate-bounce-slow transition-all duration-300 transform hover:scale-105'. Rich animation effects create engaging user experience."
 
+  - task: "Final Order Submission Dialog Overlay Issue"
+    implemented: true
+    working: false
+    file: "/app/frontend/src/components/HomePage.jsx"
+    stuck_count: 1
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        -working: "NA"
+        -agent: "testing"
+        -comment: "Testing final order submission after form is filled - critical for completing customer orders"
+        -working: false
+        -agent: "testing"
+        -comment: "❌ CRITICAL ORDER SUBMISSION ISSUE: Dialog overlay prevents final order submission. Cart functionality works (products add successfully), order form opens and fills correctly with all required fields (name, phone, Nova Poshta address), but final 'Замовити' button click fails with 'ElementHandle.click: Timeout 30000ms exceeded' due to dialog overlay interception. Error shows 'div[data-component=\"DialogOverlay\"] intercepts pointer events'. This prevents customers from completing orders despite all other functionality working. Attempted force click and JavaScript click - both failed. Order flow 95% complete but blocked at final submission step."
+
 metadata:
   created_by: "testing_agent"
   version: "1.0"
@@ -460,11 +475,11 @@ metadata:
 
 test_plan:
   current_focus: 
-    - "Clickable Product Images Feature"
+    - "Final Order Submission Dialog Overlay Issue"
   stuck_tasks: 
-    - "Clickable Product Images Feature"
+    - "Final Order Submission Dialog Overlay Issue"
   test_all: false
-  test_priority: "critical_overlay_issue"
+  test_priority: "critical_order_completion"
 
   - task: "Clickable Product Images Feature"
     implemented: true
