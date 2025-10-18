@@ -175,12 +175,12 @@ const HomePage = () => {
       {/* Header */}
       <header className="bg-gray-800/95 backdrop-blur-md border-b border-gray-700 sticky top-0 z-50 transition-all duration-300">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center py-6">
-            <div className="flex items-center gap-12">
-              <h1 className="text-3xl font-bold tracking-wider bg-gradient-to-r from-yellow-400 via-amber-500 to-yellow-600 bg-clip-text text-transparent">
+          <div className="flex justify-between items-center py-4 md:py-6">
+            <div className="flex items-center gap-4 md:gap-12 flex-1 min-w-0">
+              <h1 className="text-2xl md:text-3xl font-bold tracking-wider bg-gradient-to-r from-yellow-400 via-amber-500 to-yellow-600 bg-clip-text text-transparent whitespace-nowrap">
                 IKRA_DELUXE
               </h1>
-              <p className="text-gray-300 text-lg animate-pulse hidden lg:block">
+              <p className="text-gray-300 text-sm md:text-base animate-pulse hidden sm:block truncate">
                 Найкраща ікра до вашого столу
               </p>
             </div>
@@ -189,53 +189,46 @@ const HomePage = () => {
             <nav className="hidden md:flex items-center space-x-8">
               <button 
                 onClick={() => document.getElementById('promo').scrollIntoView({ behavior: 'smooth' })}
-                className="text-gray-300 hover:text-white transition-colors"
+                className="text-yellow-400 hover:text-yellow-300 transition-colors font-medium"
               >
                 Акції
               </button>
               <button 
                 onClick={() => document.getElementById('bundles').scrollIntoView({ behavior: 'smooth' })}
-                className="text-gray-300 hover:text-white transition-colors"
+                className="text-yellow-400 hover:text-yellow-300 transition-colors font-medium"
               >
                 Набори
               </button>
               <button 
                 onClick={() => document.getElementById('how-to-order').scrollIntoView({ behavior: 'smooth' })}
-                className="text-gray-300 hover:text-white transition-colors"
+                className="text-yellow-400 hover:text-yellow-300 transition-colors font-medium"
               >
                 Як замовити
               </button>
               <button 
                 onClick={() => document.getElementById('reviews').scrollIntoView({ behavior: 'smooth' })}
-                className="text-gray-300 hover:text-white transition-colors"
+                className="text-yellow-400 hover:text-yellow-300 transition-colors font-medium"
               >
                 Відгуки
               </button>
               <button 
                 onClick={() => document.getElementById('delivery').scrollIntoView({ behavior: 'smooth' })}
-                className="text-gray-300 hover:text-white transition-colors"
+                className="text-yellow-400 hover:text-yellow-300 transition-colors font-medium"
               >
                 Доставка
               </button>
             </nav>
 
-            {/* Mobile Menu Button */}
-            <button 
-              className="md:hidden text-white"
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            >
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-              </svg>
-            </button>
-
-            <div className="flex items-center gap-6">
-              <div className="text-right">
-                <p className="text-gray-300 text-sm">Замовлення:</p>
-                <p className="text-white font-bold text-lg">+380636278108</p>
-              </div>
-              
-              <Dialog>
+            {/* Mobile Menu Button and Cart */}
+            <div className="flex items-center gap-3">
+              <button 
+                className="md:hidden text-white p-2"
+                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              >
+                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+              </button>
               <DialogTrigger asChild>
                 <Button variant="outline" className="relative border-gray-600 hover:border-gray-500">
                   <ShoppingCart className="h-5 w-5 mr-2" />
