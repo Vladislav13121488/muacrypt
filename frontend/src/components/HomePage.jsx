@@ -269,7 +269,7 @@ const HomePage = () => {
       </header>
 
       {/* Hero Section */}
-      <section className="relative py-20 bg-gradient-to-b from-gray-900 to-gray-800 overflow-hidden">
+      <section id="promo" className="relative py-20 bg-gradient-to-b from-gray-900 to-gray-800 overflow-hidden">
         {/* Background Image */}
         <div 
           className="absolute inset-0 opacity-20"
