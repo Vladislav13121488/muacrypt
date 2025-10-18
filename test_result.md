@@ -466,9 +466,9 @@ test_plan:
 
   - task: "Clickable Product Images Feature"
     implemented: true
-    working: true
+    working: false
     file: "/app/frontend/src/components/HomePage.jsx"
-    stuck_count: 0
+    stuck_count: 1
     priority: "high"
     needs_retesting: false
     status_history:
@@ -478,6 +478,69 @@ test_plan:
         -working: true
         -agent: "testing"
         -comment: "✅ CLICKABLE PRODUCT IMAGES FEATURE FULLY WORKING: Comprehensive testing completed for all 6 products (Лосось, Горбуша, Щука, Веслонос, Кета преміум, Кижуча). 1) All product images clickable with cursor-pointer styling ✅ 2) Modal opens correctly showing enlarged high-quality IKRA DELUXE images ✅ 3) Modal displays product name, weight (500г), and correct pricing ✅ 4) 'Замовити' button functional in modal - adds to cart and closes modal ✅ 5) Modal closing works with Escape key ✅ 6) Hover effects present with magnifying glass overlay ✅ 7) All real IKRA DELUXE product photos displayed beautifully ✅. Feature enhances user experience significantly. Minor: Console warnings about DialogContent accessibility (non-critical)."
+        -working: false
+        -agent: "testing"
+        -comment: "❌ CRITICAL ISSUE FOUND: Product order buttons have overlay click interception issue. The hover overlay (div.absolute.inset-0 with opacity-0 hover:opacity-100) is blocking clicks on both product images and 'Замовити' buttons. This prevents products from being added to cart and blocks core ordering functionality. Error: 'subtree intercepts pointer events'. This affects all 6 products and is a critical UX issue that prevents customers from placing orders."
+
+  - task: "Mobile Responsive Design"
+    implemented: true
+    working: true
+    file: "/app/frontend/src/components/HomePage.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        -working: "NA"
+        -agent: "testing"
+        -comment: "Need to test mobile viewport (375x667) - header adaptation, mobile menu (hamburger), all sections display, forms work on mobile"
+        -working: true
+        -agent: "testing"
+        -comment: "✅ TESTED: Mobile responsive design working perfectly - Mobile menu (hamburger) opens and displays all navigation items (Акції, Набори, Як замовити, Відгуки, Доставка), header adapts properly with logo/cart/phone visible, all sections display correctly on mobile viewport (375x667), consultation form fields work on mobile, cart functionality accessible on mobile"
+
+  - task: "Header Navigation Scrolling"
+    implemented: true
+    working: true
+    file: "/app/frontend/src/components/HomePage.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        -working: "NA"
+        -agent: "testing"
+        -comment: "Need to test desktop navigation menu scroll functionality - Акції → promo, Набори → bundles, Як замовити → how-to-order, Відгуки → reviews, Доставка → delivery"
+        -working: true
+        -agent: "testing"
+        -comment: "✅ TESTED: Header navigation scrolling working perfectly - All desktop navigation buttons (Акції → #promo, Набори → #bundles, Як замовити → #how-to-order, Відгуки → #reviews, Доставка → #delivery) scroll smoothly to correct sections with smooth behavior"
+
+  - task: "New Sections Added"
+    implemented: true
+    working: true
+    file: "/app/frontend/src/components/HomePage.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        -working: "NA"
+        -agent: "testing"
+        -comment: "Need to test new sections: Consultation Form after bundles, 'Як замовити' (How to Order) with 3 steps and images, 'Доставка та оплата' (Delivery & Payment) with 3 steps and icons"
+        -working: true
+        -agent: "testing"
+        -comment: "✅ TESTED: All new sections working perfectly - 1) Consultation Form section visible with name/phone input fields and submit button, form submission functional ✅ 2) 'Як замовити' section (#how-to-order) displays 3 steps with images and proper content ✅ 3) 'Доставка та оплата' section (#delivery) shows 3 steps with images explaining order/delivery/payment process ✅"
+
+  - task: "Updated Contact Section Messenger Links"
+    implemented: true
+    working: true
+    file: "/app/frontend/src/components/HomePage.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        -working: "NA"
+        -agent: "testing"
+        -comment: "Need to test updated contact section - working hours display and active messenger links (Telegram, WhatsApp, Viber)"
+        -working: true
+        -agent: "testing"
+        -comment: "✅ TESTED: Updated contact section fully functional - Working hours '24/7 з 07:00-23:00' displayed correctly, all messenger links working: Telegram (https://t.me/+380636278108), WhatsApp (https://wa.me/380636278108), Viber (viber://chat?number=%2B380636278108). All links are clickable and properly formatted."
 
 agent_communication:
     -agent: "testing"
