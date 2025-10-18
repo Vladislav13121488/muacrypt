@@ -867,7 +867,7 @@ const HomePage = () => {
 
       {/* Order Modal */}
       <Dialog open={isOrderModalOpen} onOpenChange={setIsOrderModalOpen}>
-        <DialogContent className="bg-gray-800 border-gray-700">
+        <DialogContent className="bg-gray-800 border-gray-700 max-w-lg mx-auto z-50">
           <DialogHeader>
             <DialogTitle className="text-white">Оформлення замовлення</DialogTitle>
           </DialogHeader>
@@ -921,8 +921,9 @@ const HomePage = () => {
             </div>
             
             <Button 
-              className="w-full bg-green-700 hover:bg-green-800"
+              className="w-full bg-green-700 hover:bg-green-800 relative z-10 pointer-events-auto"
               onClick={submitOrder}
+              type="button"
             >
               Замовити
             </Button>
