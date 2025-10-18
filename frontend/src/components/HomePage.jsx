@@ -303,14 +303,14 @@ const HomePage = () => {
         
         {/* Mobile Menu */}
         {isMobileMenuOpen && (
-          <div className="md:hidden bg-gray-800/95 backdrop-blur-md border-t border-gray-700">
+          <div className="md:hidden bg-gray-800/95 backdrop-blur-md border-t border-gray-700 absolute w-full left-0 top-full">
             <div className="px-4 py-2 space-y-2">
               <button 
                 onClick={() => {
                   document.getElementById('promo').scrollIntoView({ behavior: 'smooth' });
                   setIsMobileMenuOpen(false);
                 }}
-                className="block w-full text-left py-2 px-3 text-gray-300 hover:text-white transition-colors rounded"
+                className="block w-full text-left py-2 px-3 text-yellow-400 hover:text-yellow-300 transition-colors rounded font-medium"
               >
                 Акції
               </button>
@@ -319,7 +319,7 @@ const HomePage = () => {
                   document.getElementById('bundles').scrollIntoView({ behavior: 'smooth' });
                   setIsMobileMenuOpen(false);
                 }}
-                className="block w-full text-left py-2 px-3 text-gray-300 hover:text-white transition-colors rounded"
+                className="block w-full text-left py-2 px-3 text-yellow-400 hover:text-yellow-300 transition-colors rounded font-medium"
               >
                 Набори
               </button>
@@ -328,7 +328,7 @@ const HomePage = () => {
                   document.getElementById('how-to-order').scrollIntoView({ behavior: 'smooth' });
                   setIsMobileMenuOpen(false);
                 }}
-                className="block w-full text-left py-2 px-3 text-gray-300 hover:text-white transition-colors rounded"
+                className="block w-full text-left py-2 px-3 text-yellow-400 hover:text-yellow-300 transition-colors rounded font-medium"
               >
                 Як замовити
               </button>
@@ -337,7 +337,7 @@ const HomePage = () => {
                   document.getElementById('reviews').scrollIntoView({ behavior: 'smooth' });
                   setIsMobileMenuOpen(false);
                 }}
-                className="block w-full text-left py-2 px-3 text-gray-300 hover:text-white transition-colors rounded"
+                className="block w-full text-left py-2 px-3 text-yellow-400 hover:text-yellow-300 transition-colors rounded font-medium"
               >
                 Відгуки
               </button>
@@ -346,7 +346,7 @@ const HomePage = () => {
                   document.getElementById('delivery').scrollIntoView({ behavior: 'smooth' });
                   setIsMobileMenuOpen(false);
                 }}
-                className="block w-full text-left py-2 px-3 text-gray-300 hover:text-white transition-colors rounded"
+                className="block w-full text-left py-2 px-3 text-yellow-400 hover:text-yellow-300 transition-colors rounded font-medium"
               >
                 Доставка
               </button>
