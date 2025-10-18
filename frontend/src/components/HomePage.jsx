@@ -443,13 +443,13 @@ const HomePage = () => {
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
             {products.map(product => (
               <Card key={product.id} className="bg-gray-700 border-gray-600 hover:shadow-2xl transition-all duration-300 hover:scale-105">
-                <div className="aspect-w-16 aspect-h-12 cursor-pointer" onClick={() => openImageModal(product.image, product.name)}>
+                <div className="aspect-w-16 aspect-h-12 cursor-pointer relative" onClick={() => openImageModal(product.image, product.name)}>
                   <img 
                     src={product.image} 
                     alt={product.name}
                     className="w-full h-48 object-cover rounded-t-lg hover:opacity-90 transition-opacity"
                   />
-                  <div className="absolute inset-0 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity bg-black bg-opacity-20 rounded-t-lg">
+                  <div className="absolute inset-0 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity bg-black bg-opacity-20 rounded-t-lg pointer-events-none">
                     <div className="bg-white bg-opacity-90 rounded-full p-2">
                       <svg className="w-6 h-6 text-gray-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
