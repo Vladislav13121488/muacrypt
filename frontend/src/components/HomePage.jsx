@@ -306,6 +306,59 @@ const HomePage = () => {
             </div>
           </div>
         </div>
+        
+        {/* Mobile Menu */}
+        {isMobileMenuOpen && (
+          <div className="md:hidden bg-gray-800/95 backdrop-blur-md border-t border-gray-700">
+            <div className="px-4 py-2 space-y-2">
+              <button 
+                onClick={() => {
+                  document.getElementById('promo').scrollIntoView({ behavior: 'smooth' });
+                  setIsMobileMenuOpen(false);
+                }}
+                className="block w-full text-left py-2 px-3 text-gray-300 hover:text-white transition-colors rounded"
+              >
+                Акції
+              </button>
+              <button 
+                onClick={() => {
+                  document.getElementById('bundles').scrollIntoView({ behavior: 'smooth' });
+                  setIsMobileMenuOpen(false);
+                }}
+                className="block w-full text-left py-2 px-3 text-gray-300 hover:text-white transition-colors rounded"
+              >
+                Набори
+              </button>
+              <button 
+                onClick={() => {
+                  document.getElementById('how-to-order').scrollIntoView({ behavior: 'smooth' });
+                  setIsMobileMenuOpen(false);
+                }}
+                className="block w-full text-left py-2 px-3 text-gray-300 hover:text-white transition-colors rounded"
+              >
+                Як замовити
+              </button>
+              <button 
+                onClick={() => {
+                  document.getElementById('reviews').scrollIntoView({ behavior: 'smooth' });
+                  setIsMobileMenuOpen(false);
+                }}
+                className="block w-full text-left py-2 px-3 text-gray-300 hover:text-white transition-colors rounded"
+              >
+                Відгуки
+              </button>
+              <button 
+                onClick={() => {
+                  document.getElementById('delivery').scrollIntoView({ behavior: 'smooth' });
+                  setIsMobileMenuOpen(false);
+                }}
+                className="block w-full text-left py-2 px-3 text-gray-300 hover:text-white transition-colors rounded"
+              >
+                Доставка
+              </button>
+            </div>
+          </div>
+        )}
       </header>
 
       {/* Hero Section */}
