@@ -105,7 +105,7 @@ export const bundles = [
     weight: "1,5 кг",
     oldPrice: 2100,
     newPrice: 1250,
-    image: null
+    image: "https://customer-assets.emergentagent.com/job_premium-caviar/artifacts/9t477y1e_%D0%A4%D0%BE%D1%80%D0%B5%D0%BB%D1%8C%20%E2%80%A2%20%D0%93%D0%BE%D1%80%D0%B1%D1%83%D1%88%D0%B0%20%E2%80%A2%20%D0%9A%D0%B5%D1%82%D0%B0%20%D0%BF%D1%80%D0%B5%D0%BC%D1%96%D1%83%D0%BC.jpg"
   },
   {
     id: 8,
@@ -113,7 +113,7 @@ export const bundles = [
     weight: "1,5 кг",
     oldPrice: 2200,
     newPrice: 1295,
-    image: null
+    image: "https://customer-assets.emergentagent.com/job_premium-caviar/artifacts/y4ebhcxf_%D0%9A%D0%B5%D1%82%D0%B0%20%D0%BF%D1%80%D0%B5%D0%BC%D1%96%D1%83%D0%BC%20%E2%80%A2%20%D0%92%D0%B5%D1%81%D0%BB%D0%BE%D0%BD%D0%BE%D1%81%20%E2%80%A2%20%D0%93%D0%BE%D1%80%D0%B1%D1%83%D1%88%D0%B0.jpg"
   },
   {
     id: 9,
@@ -121,7 +121,7 @@ export const bundles = [
     weight: "1,5 кг",
     oldPrice: 2100,
     newPrice: 1250,
-    image: null
+    image: "https://customer-assets.emergentagent.com/job_premium-caviar/artifacts/9kevg46n_%D0%9A%D0%B8%D0%B6%D1%83%D1%87%20%E2%80%A2%20%D0%A9%D1%83%D0%BA%D0%B0%20%E2%80%A2%20%D0%92%D0%B5%D1%81%D0%BB%D0%BE%D0%BD%D0%BE%D1%81.jpg"
   },
   {
     id: 10,
@@ -129,7 +129,7 @@ export const bundles = [
     weight: "1,5 кг",
     oldPrice: 2200,
     newPrice: 1295,
-    image: null
+    image: "https://customer-assets.emergentagent.com/job_premium-caviar/artifacts/v749p1dt_%D0%9A%D0%B5%D1%82%D0%B0%20%D0%BF%D1%80%D0%B5%D0%BC%D1%96%D1%83%D0%BC%20%E2%80%A2%20%D0%A9%D1%83%D0%BA%D0%B0%20%E2%80%A2%20%D0%92%D0%B5%D1%81%D0%BB%D0%BE%D0%BD%D0%BE%D1%81.jpg"
   },
   {
     id: 11,
@@ -137,7 +137,7 @@ export const bundles = [
     weight: "1,5 кг",
     oldPrice: 2100,
     newPrice: 1250,
-    image: null
+    image: "https://customer-assets.emergentagent.com/job_premium-caviar/artifacts/v166k1zw_%D0%9A%D0%B5%D1%82%D0%B0%20%D0%BF%D1%80%D0%B5%D0%BC%D1%96%D1%83%D0%BC%20%E2%80%A2%20%D0%9A%D0%B8%D0%B6%D1%83%D1%87%20%E2%80%A2%20%D0%93%D0%BE%D1%80%D0%B1%D1%83%D1%88%D0%B0.jpg"
   }
 ];
 
