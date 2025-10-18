@@ -391,7 +391,7 @@ const HomePage = () => {
           </div>
           
           {/* Bundle Offers */}
-          <h3 className="text-3xl font-bold text-center mb-8 text-white">Набори зі знижкою</h3>
+          <h3 id="bundles" className="text-3xl font-bold text-center mb-8 text-white">Набори зі знижкою</h3>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {bundles.map(bundle => (
               <Card key={bundle.id} className="bg-gradient-to-br from-yellow-900/20 to-red-900/20 border-yellow-500/30 hover:shadow-2xl transition-all duration-300 hover:scale-105">
