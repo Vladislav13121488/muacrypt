@@ -101,7 +101,7 @@ export const products = [
 export const bundles = [
   {
     id: 7,
-    name: "Форель • Горбуша • Кета преміум - 1+1=3",
+    name: "Лосось • Горбуша • Кета преміум - 1+1=3",
     weight: "1,5 кг",
     oldPrice: 2100,
     newPrice: 1250,
