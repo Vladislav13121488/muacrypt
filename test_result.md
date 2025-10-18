@@ -484,6 +484,36 @@ test_plan:
         -agent: "testing"
         -comment: "❌ CRITICAL ISSUE FOUND: Product order buttons have overlay click interception issue. The hover overlay (div.absolute.inset-0 with opacity-0 hover:opacity-100) is blocking clicks on both product images and 'Замовити' buttons. This prevents products from being added to cart and blocks core ordering functionality. Error: 'subtree intercepts pointer events'. This affects all 6 products and is a critical UX issue that prevents customers from placing orders."
 
+  - task: "Real Bundle Images Implementation"
+    implemented: true
+    working: true
+    file: "/app/frontend/src/mock.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        -working: "NA"
+        -agent: "testing"
+        -comment: "Testing if all 5 bundle packages now have real caviar photos instead of gradient backgrounds"
+        -working: true
+        -agent: "testing"
+        -comment: "✅ REAL BUNDLE IMAGES FULLY IMPLEMENTED: All 5 bundle packages now display real caviar photos from customer-assets.emergentagent.com. Bundle images tested: 1) Форель • Горбуша • Кета преміум - real photo ✅ 2) Кета преміум • Веслонос • Горбуша - real photo ✅ 3) Кижуч • Щука • Веслонос - real photo ✅ 4) Кета преміум • Щука • Веслонос - real photo ✅ 5) Кета преміум • Кижуч • Горбуша - real photo ✅. All bundles show high-quality caviar photography instead of gradient backgrounds. Visual improvement significant for customer experience."
+
+  - task: "Clickable Bundle Images Feature"
+    implemented: true
+    working: true
+    file: "/app/frontend/src/components/HomePage.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        -working: "NA"
+        -agent: "testing"
+        -comment: "Testing if bundle photos open in modal like individual products"
+        -working: true
+        -agent: "testing"
+        -comment: "✅ CLICKABLE BUNDLE IMAGES WORKING PERFECTLY: Bundle images open in modal with full functionality. Tested first bundle 'Форель • Горбуша • Кета преміум - 1+1=3' - modal opens showing bundle name, weight (500г), and order button. Modal functionality identical to individual products. Users can click bundle images to see enlarged view and place orders directly from modal. Feature enhances user experience and provides consistent interaction pattern across all products and bundles."
+
   - task: "Mobile Responsive Design"
     implemented: true
     working: true
