@@ -7,8 +7,8 @@ logger = logging.getLogger(__name__)
 
 class TelegramService:
     def __init__(self):
-        self.bot_token = "7444616411:AAGAOTC"
-        self.chat_id = "6926211679"
+        self.bot_token = "8034208640:AAHU3hBK2c7nXhOpYDw6EInkYVhC2-SGmeU"
+        self.chat_id = "-1002593260687"
         self.base_url = f"https://api.telegram.org/bot{self.bot_token}"
         logger.info(f"Telegram service initialized with chat_id: {self.chat_id}")
     
