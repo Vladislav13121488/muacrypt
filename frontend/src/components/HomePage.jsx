@@ -229,17 +229,18 @@ const HomePage = () => {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
                 </svg>
               </button>
-              <DialogTrigger asChild>
-                <Button variant="outline" className="relative border-gray-600 hover:border-gray-500">
-                  <ShoppingCart className="h-5 w-5 mr-2" />
-                  Корзина
-                  {cart.length > 0 && (
-                    <Badge className="ml-2 bg-red-600 text-white">
-                      {cart.reduce((sum, item) => sum + item.quantity, 0)}
-                    </Badge>
-                  )}
-                </Button>
-              </DialogTrigger>
+              <Dialog>
+                <DialogTrigger asChild>
+                  <Button variant="outline" className="relative border-gray-600 hover:border-gray-500 text-sm">
+                    <ShoppingCart className="h-4 w-4 mr-2" />
+                    <span className="hidden sm:inline">Корзина</span>
+                    {cart.length > 0 && (
+                      <Badge className="ml-2 bg-red-600 text-white">
+                        {cart.reduce((sum, item) => sum + item.quantity, 0)}
+                      </Badge>
+                    )}
+                  </Button>
+                </DialogTrigger>
               <DialogContent className="bg-gray-800 border-gray-700">
                 <DialogHeader>
                   <DialogTitle className="text-white">Ваша корзина</DialogTitle>
