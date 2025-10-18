@@ -452,6 +452,43 @@ const HomePage = () => {
         </div>
       </section>
 
+      {/* Consultation Section */}
+      <section className="py-16 bg-gray-900">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <div className="bg-gray-800 rounded-lg p-8 border border-gray-700">
+            <h3 className="text-2xl font-bold mb-6 text-white">Потребує консультації?</h3>
+            <p className="text-gray-300 mb-8">Наш спеціаліст проконсультує вас по товару та відповість на всі питання</p>
+            
+            <div className="max-w-md mx-auto space-y-4">
+              <div>
+                <Input 
+                  value={consultationForm.name}
+                  onChange={(e) => setConsultationForm(prev => ({ ...prev, name: e.target.value }))}
+                  className="bg-gray-700 border-gray-600 text-white"
+                  placeholder="Ваше ім'я"
+                />
+              </div>
+              
+              <div>
+                <Input 
+                  value={consultationForm.phone}
+                  onChange={(e) => setConsultationForm(prev => ({ ...prev, phone: e.target.value }))}
+                  className="bg-gray-700 border-gray-600 text-white"
+                  placeholder="Номер телефону"
+                />
+              </div>
+              
+              <Button 
+                className="w-full bg-green-700 hover:bg-green-800 text-white py-3"
+                onClick={submitConsultation}
+              >
+                Відправити заявку
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Why Trust Us Section */}
       <section className="py-16 bg-gray-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
