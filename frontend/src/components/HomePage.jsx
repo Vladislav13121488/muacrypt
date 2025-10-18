@@ -854,7 +854,7 @@ const HomePage = () => {
           </div>
           
           <p className="text-gray-500 text-sm">
-            © 2024 IKRA_DELUXE. Всі права захищені.
+            © 2025 IKRA_DELUXE. Всі права захищені.
           </p>
         </div>
       </footer>
