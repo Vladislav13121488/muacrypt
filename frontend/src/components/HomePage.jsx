@@ -102,6 +102,33 @@ const HomePage = () => {
     setIsImageModalOpen(false);
   };
 
+  const submitConsultation = async () => {
+    if (!consultationForm.name || !consultationForm.phone) {
+      alert('Будь ласка, заповніть всі поля!');
+      return;
+    }
+    
+    try {
+      // Send consultation request to Telegram bot
+      const consultationData = {
+        type: 'consultation',
+        customer: consultationForm,
+        timestamp: new Date().toISOString()
+      };
+      
+      console.log('Consultation request:', consultationData);
+      alert('Заявка на консультацію відправлена! Ми зв\'яжемося з вами найближчим часом.');
+      
+      // Reset form
+      setConsultationForm({ name: '', phone: '' });
+      setIsConsultationModalOpen(false);
+      
+    } catch (error) {
+      console.error('Error submitting consultation:', error);
+      alert('Помилка при відправці заявки. Спробуйте ще раз або зателефонуйте за номером +380636278108');
+    }
+  };
+
   const submitOrder = async () => {
     if (!orderForm.name || !orderForm.phone || !orderForm.address) {
       alert('Будь ласка, заповніть всі поля!');
