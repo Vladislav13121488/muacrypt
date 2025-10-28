@@ -113,6 +113,8 @@ const HomePage = () => {
     }
     
     console.log('🚀 submitConsultation called with data:', consultationForm);
+    console.log('🌐 Current domain:', window.location.hostname);
+    console.log('🔗 Target API URL:', `${API}/consultations`);
     
     if (!consultationForm.name || !consultationForm.phone) {
       alert('Будь ласка, заповніть всі поля!');
@@ -127,20 +129,22 @@ const HomePage = () => {
       };
       
       console.log('📤 Sending consultation data to API:', consultationData);
-      console.log('🔗 API URL:', `${API}/consultations`);
       
+      // Проверяем доступность API перед отправкой
       const response = await axios.post(`${API}/consultations`, consultationData, {
         headers: {
           'Content-Type': 'application/json',
+          'Accept': 'application/json',
         },
-        timeout: 10000 // 10 секунд таймаут
+        timeout: 15000, // 15 секунд таймаут для медленных соединений
+        withCredentials: false // Убираем credentials для избежания CORS проблем
       });
       
       console.log('✅ Consultation API response:', response);
       console.log('✅ Response status:', response.status);
       console.log('✅ Response data:', response.data);
       
-      if (response.status === 200) {
+      if (response.status === 200 || response.status === 201) {
         alert('Заявка на консультацію відправлена! Ми зв\'яжемося з вами найближчим часом.');
         
         // Reset form
@@ -150,9 +154,18 @@ const HomePage = () => {
       
     } catch (error) {
       console.error('❌ Error submitting consultation:', error);
-      console.error('❌ Error details:', error.response?.data);
+      console.error('❌ Error response:', error.response);
       console.error('❌ Error status:', error.response?.status);
-      alert('Помилка при відправці заявки. Спробуйте ще раз або зателефонуйте за номером +380636278108');
+      console.error('❌ Error data:', error.response?.data);
+      
+      // Fallback для различных ошибок
+      if (error.code === 'ERR_NETWORK' || error.message.includes('CORS')) {
+        alert(`Помилка мережі. Спробуйте:\n1. Зателефонувати: +380636278108\n2. Написати в Telegram: t.me/ikra_deluxe_bot\n3. Оновити сторінку та спробувати ще раз`);
+      } else if (error.code === 'ECONNABORTED' || error.message.includes('timeout')) {
+        alert('Повільне з\'єднання. Спробуйте ще раз або зателефонуйте: +380636278108');
+      } else {
+        alert('Помилка при відправці заявки. Зателефонуйте за номером +380636278108 або напишіть в Telegram');
+      }
     }
   };
 
