@@ -130,6 +130,11 @@ const HomePage = () => {
       e.preventDefault(); // Предотвращаем стандартную отправку формы
     }
     
+    if (isSubmittingConsultation) {
+      console.log('⏳ Submission already in progress, skipping...');
+      return;
+    }
+    
     console.log('🚀 submitConsultation called with data:', consultationForm);
     console.log('🌐 Current domain:', window.location.hostname);
     console.log('🔗 Target API URL:', `${API}/consultations`);
@@ -138,6 +143,8 @@ const HomePage = () => {
       alert('Будь ласка, заповніть всі поля!');
       return;
     }
+    
+    setIsSubmittingConsultation(true);
     
     try {
       const consultationData = {
@@ -184,6 +191,8 @@ const HomePage = () => {
       } else {
         alert('Помилка при відправці заявки. Зателефонуйте за номером +380636278108 або напишіть в Telegram');
       }
+    } finally {
+      setIsSubmittingConsultation(false);
     }
   };
 
