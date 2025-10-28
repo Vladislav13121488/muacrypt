@@ -29,6 +29,7 @@ const HomePage = () => {
   const [consultationForm, setConsultationForm] = useState({ name: '', phone: '', comment: '' });
   const [isConsultationModalOpen, setIsConsultationModalOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isSubmittingConsultation, setIsSubmittingConsultation] = useState(false);
 
   // Проверка доступности API при загрузке компонента
   useEffect(() => {
