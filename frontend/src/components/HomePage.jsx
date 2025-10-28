@@ -550,27 +550,32 @@ const HomePage = () => {
             <h3 className="text-2xl font-bold mb-6 text-white">Потребує консультації?</h3>
             <p className="text-gray-300 mb-8">Наш спеціаліст проконсультує вас по товару та відповість на всі питання</p>
             
-            <div className="max-w-md mx-auto space-y-4">
+            <form onSubmit={submitConsultation} className="max-w-md mx-auto space-y-4">
               <div>
                 <Input 
+                  type="text"
                   value={consultationForm.name}
                   onChange={(e) => setConsultationForm(prev => ({ ...prev, name: e.target.value }))}
                   className="bg-gray-700 border-gray-600 text-white"
                   placeholder="Ваше ім'я"
+                  required
                 />
               </div>
               
               <div>
                 <Input 
+                  type="tel"
                   value={consultationForm.phone}
                   onChange={(e) => setConsultationForm(prev => ({ ...prev, phone: e.target.value }))}
                   className="bg-gray-700 border-gray-600 text-white"
                   placeholder="Номер телефону (+380...)"
+                  required
                 />
               </div>
               
               <div>
                 <Input 
+                  type="text"
                   value={consultationForm.comment}
                   onChange={(e) => setConsultationForm(prev => ({ ...prev, comment: e.target.value }))}
                   className="bg-gray-700 border-gray-600 text-white"
@@ -579,12 +584,12 @@ const HomePage = () => {
               </div>
               
               <Button 
+                type="submit"
                 className="w-full bg-green-700 hover:bg-green-800 text-white py-3"
-                onClick={submitConsultation}
               >
                 Відправити заявку
               </Button>
-            </div>
+            </form>
           </div>
         </div>
       </section>
