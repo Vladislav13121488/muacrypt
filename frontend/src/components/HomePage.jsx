@@ -110,19 +110,19 @@ const HomePage = () => {
     }
     
     try {
-      // Send consultation request to Telegram bot
       const consultationData = {
-        type: 'consultation',
-        customer: consultationForm,
-        timestamp: new Date().toISOString()
+        name: consultationForm.name,
+        phone: consultationForm.phone
       };
       
-      console.log('Consultation request:', consultationData);
-      alert('Заявка на консультацію відправлена! Ми зв\'яжемося з вами найближчим часом.');
+      const response = await axios.post(`${API}/consultations`, consultationData);
       
-      // Reset form
-      setConsultationForm({ name: '', phone: '' });
-      setIsConsultationModalOpen(false);
+      if (response.status === 200) {
+        alert('Заявка на консультацію відправлена! Ми зв\'яжемося з вами найближчим часом.');
+        
+        // Reset form
+        setConsultationForm({ name: '', phone: '' });
+      }
       
     } catch (error) {
       console.error('Error submitting consultation:', error);
