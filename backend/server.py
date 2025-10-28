@@ -139,9 +139,14 @@ async def get_orders():
 @api_router.post("/consultations", response_model=ConsultationRequest)
 async def create_consultation(consultation_data: ConsultationCreate):
     try:
+        logger.info(f"🔥 Consultation request received from frontend")
+        logger.info(f"📋 Consultation data: {consultation_data}")
+        
         # Create consultation object
         consultation_dict = consultation_data.dict()
         consultation_obj = ConsultationRequest(**consultation_dict)
+        
+        logger.info(f"💾 Saving consultation to database: {consultation_obj.dict()}")
         
         # Save to database
         await db.consultations.insert_one(consultation_obj.dict())
@@ -157,14 +162,18 @@ async def create_consultation(consultation_data: ConsultationCreate):
             "timestamp": consultation_obj.timestamp.strftime("%Y-%m-%d %H:%M:%S")
         }
         
+        logger.info(f"📤 Sending to Telegram: {telegram_data}")
+        
         telegram_sent = telegram_service.send_consultation_message(telegram_data)
         if not telegram_sent:
-            logger.warning("Failed to send consultation notification to Telegram")
+            logger.warning("⚠️ Failed to send consultation notification to Telegram")
+        else:
+            logger.info("✅ Consultation sent to Telegram successfully")
         
         return consultation_obj
         
     except Exception as e:
-        logger.error(f"Error creating consultation: {str(e)}")
+        logger.error(f"❌ Error creating consultation: {str(e)}")
         raise HTTPException(status_code=500, detail="Failed to create consultation request")
 
 @api_router.get("/consultations", response_model=List[ConsultationRequest])
