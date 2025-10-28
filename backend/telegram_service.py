@@ -115,10 +115,15 @@ class TelegramService:
         customer = consultation_data.get('customer', {})
         
         message = "💬 <b>ЗАЯВКА НА КОНСУЛЬТАЦІЮ!</b>\n\n"
-        message += f"👤 <b>Клієнт:</b> {customer.get('name', 'N/A')}\n"
-        message += f"📱 <b>Телефон:</b> {customer.get('phone', 'N/A')}\n"
-        message += f"⏰ <b>Час заявки:</b> {consultation_data.get('timestamp', 'N/A')}\n\n"
-        message += "📞 <b>Клієнт потребує консультації по товару</b>"
+        message += f"👤 <b>Ім'я:</b> {customer.get('name', 'Не вказано')}\n"
+        message += f"📱 <b>Телефон:</b> {customer.get('phone', 'Не вказано')}\n"
+        
+        comment = customer.get('comment', '').strip()
+        if comment:
+            message += f"💬 <b>Коментар:</b> {comment}\n"
+        
+        message += f"⏰ <b>Час заявки:</b> {consultation_data.get('timestamp', 'Не вказано')}\n\n"
+        message += "📞 <b>Клієнт очікує на дзвінок!</b>"
         
         return message
 
