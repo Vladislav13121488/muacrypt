@@ -590,6 +590,13 @@ const HomePage = () => {
               <Button 
                 type="submit"
                 className="w-full bg-green-700 hover:bg-green-800 text-white py-3"
+                onClick={(e) => {
+                  console.log('🖱️ Button clicked - manual trigger');
+                  if (e.type === 'click') {
+                    e.preventDefault();
+                    submitConsultation(e);
+                  }
+                }}
               >
                 Відправити заявку
               </Button>
