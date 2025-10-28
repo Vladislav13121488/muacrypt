@@ -11,6 +11,10 @@ import { products, bundles, testimonials, certificates } from '../mock';
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
 
+// Добавим лог для отладки API URL
+console.log('🔧 Backend URL:', BACKEND_URL);
+console.log('🔧 API URL:', API);
+
 const HomePage = () => {
   const [cart, setCart] = useState([]);
   const [timeLeft, setTimeLeft] = useState({
