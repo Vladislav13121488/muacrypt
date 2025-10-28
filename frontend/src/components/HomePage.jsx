@@ -629,7 +629,10 @@ const HomePage = () => {
               
               <Button 
                 type="submit"
-                className="w-full bg-green-700 hover:bg-green-800 text-white py-3"
+                className={`w-full py-3 text-white ${isSubmittingConsultation 
+                  ? 'bg-gray-600 cursor-not-allowed' 
+                  : 'bg-green-700 hover:bg-green-800'}`}
+                disabled={isSubmittingConsultation}
                 onClick={(e) => {
                   console.log('🖱️ Button clicked - manual trigger');
                   if (e.type === 'click') {
@@ -638,7 +641,7 @@ const HomePage = () => {
                   }
                 }}
               >
-                Відправити заявку
+                {isSubmittingConsultation ? 'Відправляємо...' : 'Відправити заявку'}
               </Button>
             </form>
           </div>
