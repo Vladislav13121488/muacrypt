@@ -136,6 +136,11 @@ async def get_orders():
     orders = await db.orders.find().to_list(1000)
     return [Order(**order) for order in orders]
 
+@api_router.options("/consultations")
+async def consultation_options():
+    """Handle preflight OPTIONS requests for CORS"""
+    return {"message": "OK"}
+
 @api_router.post("/consultations", response_model=ConsultationRequest)
 async def create_consultation(consultation_data: ConsultationCreate):
     try:
