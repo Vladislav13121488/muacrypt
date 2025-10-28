@@ -46,6 +46,9 @@ const HomePage = () => {
     
     checkAPIHealth();
   }, []);
+
+  // Timer countdown
+  useEffect(() => {
     const timer = setInterval(() => {
       setTimeLeft(prevTime => {
         if (prevTime.hours === 0 && prevTime.minutes === 0 && prevTime.seconds === 0) {
