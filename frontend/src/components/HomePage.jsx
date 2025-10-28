@@ -22,7 +22,7 @@ const HomePage = () => {
   const [orderForm, setOrderForm] = useState({ name: '', phone: '', address: '' });
   const [selectedImage, setSelectedImage] = useState(null);
   const [isImageModalOpen, setIsImageModalOpen] = useState(false);
-  const [consultationForm, setConsultationForm] = useState({ name: '', phone: '' });
+  const [consultationForm, setConsultationForm] = useState({ name: '', phone: '', comment: '' });
   const [isConsultationModalOpen, setIsConsultationModalOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
