@@ -178,8 +178,16 @@ app.include_router(api_router)
 app.add_middleware(
     CORSMiddleware,
     allow_credentials=True,
-    allow_origins=os.environ.get('CORS_ORIGINS', '*').split(','),
-    allow_methods=["*"],
+    allow_origins=[
+        "http://localhost:3000",
+        "https://ikradeluxe.com.ua",
+        "http://ikradeluxe.com.ua",
+        "https://www.ikradeluxe.com.ua",
+        "http://www.ikradeluxe.com.ua",
+        "https://premium-caviar.preview.emergentagent.com",
+        "*"  # Временно для отладки
+    ],
+    allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     allow_headers=["*"],
 )
 
