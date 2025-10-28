@@ -103,7 +103,13 @@ const HomePage = () => {
     setIsImageModalOpen(false);
   };
 
-  const submitConsultation = async () => {
+  const submitConsultation = async (e) => {
+    if (e) {
+      e.preventDefault(); // Предотвращаем стандартную отправку формы
+    }
+    
+    console.log('🚀 submitConsultation called with data:', consultationForm);
+    
     if (!consultationForm.name || !consultationForm.phone) {
       alert('Будь ласка, заповніть всі поля!');
       return;
@@ -111,24 +117,37 @@ const HomePage = () => {
     
     try {
       const consultationData = {
-        name: consultationForm.name,
-        phone: consultationForm.phone,
-        comment: consultationForm.comment || 'Клієнт просить консультації'
+        name: consultationForm.name.trim(),
+        phone: consultationForm.phone.trim(),
+        comment: consultationForm.comment.trim() || 'Клієнт просить консультації'
       };
       
-      console.log('Sending consultation data:', consultationData);
-      const response = await axios.post(`${API}/consultations`, consultationData);
-      console.log('Consultation response:', response);
+      console.log('📤 Sending consultation data to API:', consultationData);
+      console.log('🔗 API URL:', `${API}/consultations`);
+      
+      const response = await axios.post(`${API}/consultations`, consultationData, {
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        timeout: 10000 // 10 секунд таймаут
+      });
+      
+      console.log('✅ Consultation API response:', response);
+      console.log('✅ Response status:', response.status);
+      console.log('✅ Response data:', response.data);
       
       if (response.status === 200) {
         alert('Заявка на консультацію відправлена! Ми зв\'яжемося з вами найближчим часом.');
         
         // Reset form
         setConsultationForm({ name: '', phone: '', comment: '' });
+        console.log('🧹 Form reset completed');
       }
       
     } catch (error) {
-      console.error('Error submitting consultation:', error);
+      console.error('❌ Error submitting consultation:', error);
+      console.error('❌ Error details:', error.response?.data);
+      console.error('❌ Error status:', error.response?.status);
       alert('Помилка при відправці заявки. Спробуйте ще раз або зателефонуйте за номером +380636278108');
     }
   };
