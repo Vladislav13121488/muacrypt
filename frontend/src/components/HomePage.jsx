@@ -546,7 +546,16 @@ const HomePage = () => {
                   value={consultationForm.phone}
                   onChange={(e) => setConsultationForm(prev => ({ ...prev, phone: e.target.value }))}
                   className="bg-gray-700 border-gray-600 text-white"
-                  placeholder="Номер телефону"
+                  placeholder="Номер телефону (+380...)"
+                />
+              </div>
+              
+              <div>
+                <Input 
+                  value={consultationForm.comment}
+                  onChange={(e) => setConsultationForm(prev => ({ ...prev, comment: e.target.value }))}
+                  className="bg-gray-700 border-gray-600 text-white"
+                  placeholder="Ваше питання або коментар (необов'язково)"
                 />
               </div>
               
