@@ -30,8 +30,22 @@ const HomePage = () => {
   const [isConsultationModalOpen, setIsConsultationModalOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
-  // Timer countdown
+  // Проверка доступности API при загрузке компонента
   useEffect(() => {
+    const checkAPIHealth = async () => {
+      try {
+        console.log('🔍 Checking API health at:', `${API}/`);
+        const response = await axios.get(`${API}/`, { timeout: 5000 });
+        console.log('✅ API is accessible:', response.data);
+      } catch (error) {
+        console.error('❌ API not accessible:', error.message);
+        console.error('🌐 Current domain:', window.location.hostname);
+        console.error('🔗 API URL:', API);
+      }
+    };
+    
+    checkAPIHealth();
+  }, []);
     const timer = setInterval(() => {
       setTimeLeft(prevTime => {
         if (prevTime.hours === 0 && prevTime.minutes === 0 && prevTime.seconds === 0) {
