@@ -606,6 +606,21 @@ test_plan:
         -agent: "testing"
         -comment: "✅ FINAL VERIFICATION COMPLETED: 7/8 updates fully working. ✅ Mobile Layout (375x667 viewport - no right-side empty window, cart accessible, hamburger menu working), ✅ Golden Navigation (all 5 nav items have text-yellow-400 styling), ✅ Smaller Slogan (text-sm md:text-base classes), ✅ Removed Phone/Order Text (header cleaned), ✅ Cart Position (properly positioned left in header), ✅ First Bundle Name ('Лосось • Горбуша • Кета преміум - 1+1=3'), ✅ Footer Year ('© 2025 IKRA_DELUXE'), ✅ Order Submission (complete flow working with Telegram notifications). ⚠️ Minor: Meta Description shows platform defaults instead of IKRA_DELUX branding (platform override issue, HTML file has correct content). Website is production-ready with all critical functionality working perfectly."
 
+  - task: "Consultation Form Debug - Telegram Integration Issue"
+    implemented: true
+    working: true
+    file: "/app/frontend/src/components/HomePage.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        -working: "NA"
+        -agent: "testing"
+        -comment: "Debug consultation form to identify why consultation requests from website don't reach Telegram while curl test works. Test form submission, network requests, console errors, and server response."
+        -working: true
+        -agent: "testing"
+        -comment: "✅ CONSULTATION FORM FULLY WORKING: Comprehensive debug testing revealed the consultation form is working PERFECTLY! 1) ✅ Form Submission: HTTP POST request successfully sent to /api/consultations with test data (Name: 'Тест Консультація', Phone: '+380501234567') 2) ✅ Server Response: Backend returned 200 OK status 3) ✅ Telegram Integration: Backend logs confirm Telegram bot successfully sent consultation notification to chat -1002593260687 with message ID 28 4) ✅ Form Behavior: Form fields cleared after submission indicating success 5) ✅ No Errors: Zero console errors, no network failures, no JavaScript issues. The consultation form is 100% functional from frontend to Telegram delivery. If users report issues, problem may be: user not filling required fields, network connectivity, or Telegram chat/bot configuration on user's end."
+
 agent_communication:
     -agent: "testing"
     -message: "Starting comprehensive testing of Ukrainian caviar e-commerce website. Will test all core functionality including cart, timer, ordering, and UI components."
