@@ -112,16 +112,19 @@ const HomePage = () => {
     try {
       const consultationData = {
         name: consultationForm.name,
-        phone: consultationForm.phone
+        phone: consultationForm.phone,
+        comment: consultationForm.comment || 'Клієнт просить консультації'
       };
       
+      console.log('Sending consultation data:', consultationData);
       const response = await axios.post(`${API}/consultations`, consultationData);
+      console.log('Consultation response:', response);
       
       if (response.status === 200) {
         alert('Заявка на консультацію відправлена! Ми зв\'яжемося з вами найближчим часом.');
         
         // Reset form
-        setConsultationForm({ name: '', phone: '' });
+        setConsultationForm({ name: '', phone: '', comment: '' });
       }
       
     } catch (error) {
