@@ -75,4 +75,51 @@ class TelegramService:
         
         return message
 
+    def send_consultation_message(self, consultation_data: Dict[str, Any]) -> bool:
+        """Send consultation request notification to Telegram"""
+        try:
+            logger.info(f"Attempting to send consultation request to Telegram chat {self.chat_id}")
+            
+            # Format consultation message
+            message = self._format_consultation_message(consultation_data)
+            logger.info(f"Formatted consultation message: {message[:100]}...")
+            
+            # Send message to Telegram
+            url = f"{self.base_url}/sendMessage"
+            payload = {
+                "chat_id": self.chat_id,
+                "text": message,
+                "parse_mode": "HTML"
+            }
+            
+            logger.info(f"Sending consultation request to: {url}")
+            logger.info(f"Payload: {payload}")
+            
+            response = requests.post(url, json=payload, timeout=10)
+            logger.info(f"Telegram API response status: {response.status_code}")
+            logger.info(f"Telegram API response: {response.text}")
+            
+            if response.status_code == 200:
+                logger.info("Consultation message sent to Telegram successfully")
+                return True
+            else:
+                logger.error(f"Failed to send consultation to Telegram (Status: {response.status_code}): {response.text}")
+                return False
+                
+        except Exception as e:
+            logger.error(f"Error sending consultation to Telegram: {str(e)}")
+            return False
+
+    def _format_consultation_message(self, consultation_data: Dict[str, Any]) -> str:
+        """Format consultation data for Telegram message"""
+        customer = consultation_data.get('customer', {})
+        
+        message = "💬 <b>ЗАЯВКА НА КОНСУЛЬТАЦІЮ!</b>\n\n"
+        message += f"👤 <b>Клієнт:</b> {customer.get('name', 'N/A')}\n"
+        message += f"📱 <b>Телефон:</b> {customer.get('phone', 'N/A')}\n"
+        message += f"⏰ <b>Час заявки:</b> {consultation_data.get('timestamp', 'N/A')}\n\n"
+        message += "📞 <b>Клієнт потребує консультації по товару</b>"
+        
+        return message
+
 telegram_service = TelegramService()
