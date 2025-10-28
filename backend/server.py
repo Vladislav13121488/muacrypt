@@ -134,6 +134,41 @@ async def get_orders():
     orders = await db.orders.find().to_list(1000)
     return [Order(**order) for order in orders]
 
+@api_router.post("/consultations", response_model=ConsultationRequest)
+async def create_consultation(consultation_data: ConsultationCreate):
+    try:
+        # Create consultation object
+        consultation_dict = consultation_data.dict()
+        consultation_obj = ConsultationRequest(**consultation_dict)
+        
+        # Save to database
+        await db.consultations.insert_one(consultation_obj.dict())
+        
+        # Send notification to Telegram
+        telegram_data = {
+            "type": "consultation",
+            "customer": {
+                "name": consultation_obj.name,
+                "phone": consultation_obj.phone
+            },
+            "timestamp": consultation_obj.timestamp.strftime("%Y-%m-%d %H:%M:%S")
+        }
+        
+        telegram_sent = telegram_service.send_consultation_message(telegram_data)
+        if not telegram_sent:
+            logger.warning("Failed to send consultation notification to Telegram")
+        
+        return consultation_obj
+        
+    except Exception as e:
+        logger.error(f"Error creating consultation: {str(e)}")
+        raise HTTPException(status_code=500, detail="Failed to create consultation request")
+
+@api_router.get("/consultations", response_model=List[ConsultationRequest])
+async def get_consultations():
+    consultations = await db.consultations.find().to_list(1000)
+    return [ConsultationRequest(**consultation) for consultation in consultations]
+
 # Include the router in the main app
 app.include_router(api_router)
 
