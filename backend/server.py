@@ -151,7 +151,8 @@ async def create_consultation(consultation_data: ConsultationCreate):
             "type": "consultation",
             "customer": {
                 "name": consultation_obj.name,
-                "phone": consultation_obj.phone
+                "phone": consultation_obj.phone,
+                "comment": consultation_obj.comment
             },
             "timestamp": consultation_obj.timestamp.strftime("%Y-%m-%d %H:%M:%S")
         }
