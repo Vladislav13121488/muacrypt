@@ -78,6 +78,22 @@ const HomePage = () => {
   }, []);
 
   const addToCart = (product) => {
+    // Google Ads Add to Cart Event
+    if (typeof gtag !== 'undefined') {
+      gtag('event', 'add_to_cart', {
+        'currency': 'UAH',
+        'value': product.newPrice,
+        'items': [{
+          'item_id': product.id,
+          'item_name': product.name,
+          'category': 'Ікра',
+          'quantity': 1,
+          'price': product.newPrice
+        }]
+      });
+      console.log('🎯 Google Ads add_to_cart event sent:', product.name);
+    }
+    
     setCart(prev => {
       const existing = prev.find(item => item.id === product.id);
       if (existing) {
