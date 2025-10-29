@@ -222,6 +222,37 @@ const HomePage = () => {
       const response = await axios.post(`${API}/orders`, orderData);
       
       if (response.status === 200) {
+        // Google Ads Purchase Event
+        if (typeof gtag !== 'undefined') {
+          gtag('event', 'purchase', {
+            'transaction_id': response.data.id,
+            'value': getTotalPrice(),
+            'currency': 'UAH',
+            'items': cart.map(item => ({
+              'item_id': item.id,
+              'item_name': item.name,
+              'category': 'Ікра',
+              'quantity': item.quantity,
+              'price': item.newPrice
+            }))
+          });
+          
+          // Additional Google Ads conversion tracking
+          gtag('event', 'conversion', {
+            'send_to': 'AW-17678984685',
+            'transaction_id': response.data.id,
+            'value': getTotalPrice(),
+            'currency': 'UAH'
+          });
+          
+          console.log('🎯 Google Ads purchase event sent:', {
+            transaction_id: response.data.id,
+            value: getTotalPrice(),
+            currency: 'UAH',
+            items: cart.length
+          });
+        }
+        
         alert('Замовлення успішно відправлено! Ми зв\'яжемося з вами найближчим часом.');
         
         // Reset
