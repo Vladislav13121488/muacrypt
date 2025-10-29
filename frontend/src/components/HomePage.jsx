@@ -170,6 +170,16 @@ const HomePage = () => {
       console.log('✅ Response data:', response.data);
       
       if (response.status === 200 || response.status === 201) {
+        // Google Ads Lead Event
+        if (typeof gtag !== 'undefined') {
+          gtag('event', 'generate_lead', {
+            'currency': 'UAH',
+            'value': 0
+          });
+          
+          console.log('🎯 Google Ads lead event sent for consultation');
+        }
+        
         alert('Заявка на консультацію відправлена! Ми зв\'яжемося з вами найближчим часом.');
         
         // Reset form
