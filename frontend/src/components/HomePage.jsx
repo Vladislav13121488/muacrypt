@@ -116,6 +116,24 @@ const HomePage = () => {
   };
 
   const openImageModal = (imageSrc, productName) => {
+    // Google Ads View Item Event
+    if (typeof gtag !== 'undefined') {
+      const product = products.find(p => p.name === productName) || bundles.find(b => b.name === productName);
+      if (product) {
+        gtag('event', 'view_item', {
+          'currency': 'UAH',
+          'value': product.newPrice,
+          'items': [{
+            'item_id': product.id,
+            'item_name': product.name,
+            'category': 'Ікра',
+            'price': product.newPrice
+          }]
+        });
+        console.log('🎯 Google Ads view_item event sent:', productName);
+      }
+    }
+    
     setSelectedImage({ src: imageSrc, name: productName });
     setIsImageModalOpen(true);
   };
